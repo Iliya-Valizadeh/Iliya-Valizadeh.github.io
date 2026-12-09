@@ -18,9 +18,15 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Illustrative [decline rate](docs/glossary.md#decline-rate) | 20% | `src/credit_risk_scorecard/model.py` | `make eval` |
 | LightGBM hyperparameters | 600 trees; 0.02 learning rate; 31 leaves | `src/credit_risk_scorecard/model.py` | `make eval` |
 | Assumed [LGD](docs/glossary.md#lgd) | 45% | `src/credit_risk_scorecard/expected_loss.py` | `make eval` |
+| Test coverage floor | 99% | `pyproject.toml` | `make test` |
 | [ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc) by model, with 95% intervals | 0.752 (0.745-0.759); 0.227 (0.216-0.238); 0.769 (0.762-0.775); 0.254 (0.242-0.265) | `reports/metrics.json` | `make eval` |
 | Gap between models (bootstrap) | 0.013 to 0.020 ROC-AUC; 0.021 to 0.033 PR-AUC | `reports/metrics.json#bootstrap` | `make eval` |
 | Calibration table (raw, Platt, isotonic) | 0.395; 0.1851; 0.3145; 0.080; 0.0673; 0.0032; 0.0027; 0.768; 0.769 | `reports/metrics.json#calibration` | `make eval` |
+| LightGBM without class weighting (ROC-AUC, PR-AUC, mean PD, Brier, [ECE](docs/glossary.md#ece); raw, then isotonic) | 0.769; 0.255; 0.080; 0.0672; 0.0052; 0.768; 0.244; 0.080; 0.0673; 0.0030 | `reports/weighting_check.json#unweighted` | `python -m credit_risk_scorecard.weighting_check` |
+| Class weighting, weighted minus unweighted (paired 95% intervals: LightGBM ROC-AUC; logistic regression ROC-AUC; logistic regression PR-AUC) | 0.0001; 0.0014; 0.0012; 0.0007; 0.0005; 0.0019; 0.0030; 0.0006 | `reports/weighting_check.json#paired_differences` | `python -m credit_risk_scorecard.weighting_check` |
+| Decisions at the 20% decline rate, unweighted then weighted (share declined, recall) | 0.197; 0.530; 0.195; 0.532 | `reports/weighting_check.json` | `python -m credit_risk_scorecard.weighting_check` |
+| Five random splits, per seed (logistic ROC-AUC, LightGBM ROC-AUC, gap, isotonic ECE; seeds 42, 1, 2, 3, 4) | 0.752; 0.769; 0.016; 0.0027; 0.749; 0.766; 0.017; 0.0018; 0.746; 0.766; 0.020; 0.0033; 0.750; 0.770; 0.020; 0.0030; 0.740; 0.760; 0.020; 0.0024 | `reports/split_check.json#per_seed` | `python -m credit_risk_scorecard.split_check` |
+| LightGBM ROC-AUC over the five splits (mean, SD, min, max), the gap range and the recall range | 0.766; 0.004; 0.760; 0.770; 0.016; 0.020; 0.524; 0.541 | `reports/split_check.json#spread` | `python -m credit_risk_scorecard.split_check` |
 | Isotonic PR-AUC after calibration | 0.244 | `reports/metrics.json#calibration.isotonic.pr_auc` | `make eval` |
 | Observed default rate on test | 8.07%; 0.0807 | `reports/metrics.json#calibration.observed_default_rate_test` | `make eval` |
 | Operating point (threshold, precision, recall, flag rate) | 0.600; 22.0%; 0.2197; 53.2%; 0.5317; 19.5%; 0.1954 | `reports/metrics.json#operating_point` | `make eval` |
@@ -32,11 +38,22 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Gender-correlated top inputs ([SHAP](docs/glossary.md#shap) rank, correlation) | 3; -0.20; 9; 0.15; 20; 0.34 | `reports/gender_check.json#proxies` | `python -m credit_risk_scorecard.gender_check` |
 | Observed default rate by gender | 10.2%; 7.0% | `reports/gender_check.json` | `python -m credit_risk_scorecard.gender_check` |
 | Calibrated PD by gender | 7.4%; 7.0%; 9.2%; 10.2% | `reports/gender_check.json` | `python -m credit_risk_scorecard.gender_check` |
+| ROC-AUC cost of dropping `CODE_GENDER` (paired 95% interval) | 0.0015; 0.0003; 0.0028 | `reports/gender_check.json#intervals.roc_auc_with_minus_without` | `python -m credit_risk_scorecard.gender_check` |
+| Gap in decisions, men minus women, with 95% intervals (approval rate, recall, false-positive rate; with gender, then without) | 0.122; 0.129; 0.115; 0.142; 0.115; 0.171; 0.108; 0.100; 0.114; 0.079; 0.086; 0.073; 0.091; 0.063; 0.121; 0.066; 0.058; 0.072 | `reports/gender_check.json#intervals` | `python -m credit_risk_scorecard.gender_check` |
 | Age-band decisions (n, observed rate, mean PD, approval, recall, false-positive rate) | 8,975; 24,664; 20,778; 7,086; 0.115; 0.090; 0.066; 0.048; 0.116; 0.088; 0.650; 0.774; 0.860; 0.946; 0.679; 0.578; 0.429; 0.202; 0.307; 0.191; 0.120; 0.047 | `reports/metrics.json#fairness.age_band` | `make eval` |
 | Decline rate by age, 20-29 vs 60+ | 30.7%; 4.7% | `reports/metrics.json#fairness.age_band` | `make eval` |
+| Age gap in non-defaulters declined, 20-29 minus 60+, with 95% interval | 0.261; 0.250; 0.273 | `reports/gender_check.json#intervals.without_gender.age_gap_20_29_minus_60plus` | `python -m credit_risk_scorecard.gender_check` |
+| 95% intervals on the false-positive rate, 20-29 and 60+ | 29.8%; 31.9%; 4.2%; 5.2% | `reports/gender_check.json#intervals.without_gender.age_band` | `python -m credit_risk_scorecard.gender_check` |
 | SHAP sample size | 2,000 | `src/credit_risk_scorecard/model.py` | `make eval` |
 | Logistic regression convergence (iterations, ROC-AUC) | 1,000; 149; 227; 0.7533; 0.7524; 0.752; 0.753 | `reports/logreg_convergence.md` | `python -m credit_risk_scorecard.logreg_check` |
 | Retrain trigger (lower bound of test interval) | 0.762 | `reports/metrics.json#bootstrap.roc_auc.lightgbm.lo` | `make eval` |
+| Binned scorecard inputs (candidates, dropped for low [IV](docs/glossary.md#iv), dropped for sign, kept; IV cut) | 122; 73; 19; 30; 0.02 | `reports/woe_metrics.json` | `python -m credit_risk_scorecard.woe_scorecard` |
+| Binned scorecard points scale (points at odds, points to double odds) | 600; 50; 20 | `reports/woe_metrics.json#points` | `python -m credit_risk_scorecard.woe_scorecard` |
+| Binned scorecard ROC-AUC by model, with 95% intervals | 0.743 (0.736-0.750); 0.769 (0.762-0.775) | `reports/woe_metrics.json#roc_auc` | `python -m credit_risk_scorecard.woe_scorecard` |
+| Gap, LightGBM minus binned scorecard (bootstrap) | 0.023 to 0.029 ROC-AUC | `reports/woe_metrics.json#roc_auc.gap_lightgbm_minus_scorecard_ci` | `python -m credit_risk_scorecard.woe_scorecard` |
+| Binned scorecard and isotonic LightGBM calibration (Brier, [ECE](docs/glossary.md#ece)) | 0.0688; 0.0026; 0.0673; 0.0027 | `reports/woe_metrics.json#calibration` | `python -m credit_risk_scorecard.woe_scorecard` |
+| Bad rate among approved at about a 20% decline rate (scorecard, LightGBM; share declined; all applicants) | 5.09%; 4.70%; 19.8%; 19.5%; 8.07% | `reports/woe_metrics.json#approved_bad_rate_at_20pct_decline` | `python -m credit_risk_scorecard.woe_scorecard` |
+| Train-vs-test [PSI](docs/glossary.md#psi) (score, largest input) | 0.0001; 0.0004 | `reports/woe_metrics.json#psi_train_vs_test` | `python -m credit_risk_scorecard.woe_scorecard` |
 
 Numbers not traced above are marked `<!-- not-a-claim -->` in place, for one of three
 reasons:
