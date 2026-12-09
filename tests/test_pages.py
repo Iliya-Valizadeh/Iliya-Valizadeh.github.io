@@ -103,7 +103,7 @@ def test_home_says_co_op_and_dates(built: tuple[Path, Path]) -> None:
 
 
 def test_home_shows_the_failed_bar_from_metrics(built: tuple[Path, Path]) -> None:
-    assert "it also missed two bars I set before the first test" in " ".join(_home(built).split())
+    assert "misses a bar I set before the first test" in " ".join(_home(built).split())
 
 
 def test_home_has_none_of_the_removed_decoration(built: tuple[Path, Path]) -> None:
