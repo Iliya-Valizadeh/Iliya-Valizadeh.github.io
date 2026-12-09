@@ -32,12 +32,13 @@ checks one full run for any request that should not be there.
 ## How well does it work?
 
 The honest answer first: it did not pass the bar I set for it before I saw any
-results. Its first test run failed several checks. After two fixes, two checks still
-fall short.
+results. Its first test run failed several checks. After the fixes, one check still
+falls short.
 
 - Repeating charges: on synthetic statements,
   {{ second_look.recurring_precision_share }} of its flags were right. It needed
-  {{ second_look.recurring_precision_bar }} on the same synthetic test.
+  {{ second_look.recurring_precision_bar }} on the same synthetic test, so this check
+  now passes.
 - Unusual charges: on synthetic statements, {{ second_look.unusual_precision }} of its
   flags were right (a {{ second_look.interval_level }} confidence range of
   {{ second_look.unusual_precision_lo }} to {{ second_look.unusual_precision_hi }}). It
@@ -71,7 +72,7 @@ results do not show how well it works on your statement.
 <!-- slot: weak -->
 - It has been tested on synthetic statements only. There is no result on real
   statements yet.
-- Two of its checks are below the bar I set in advance, as shown above.
+- One of its checks is below the bar I set in advance, as shown above.
 - It misses some things without saying so. Bills whose amount changes each month,
   like electricity, are almost never found: on synthetic statements it found
   {{ second_look.varying_bill_recall }} of them.

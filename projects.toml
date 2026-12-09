@@ -637,11 +637,12 @@ It met the bar I set for it before I saw any result.
 """
 if_false = """
 On synthetic statements it makes {{ second_look.wrong_flags_per_statement }} wrong flags
-per statement. On those synthetic statements it also missed two bars I set before the
-first test: recurring-charge precision was {{ second_look.recurring_precision_share }}
-against {{ second_look.recurring_precision_bar }}, and unusual-charge precision was
-{{ second_look.unusual_precision }} against {{ second_look.unusual_precision_bar }}.
-The repo reports the misses instead of moving the bars.
+per statement. On those synthetic statements its recurring-charge precision was
+{{ second_look.recurring_precision_share }} against a bar of
+{{ second_look.recurring_precision_bar }}, but its unusual-charge precision was
+{{ second_look.unusual_precision }} against {{ second_look.unusual_precision_bar }}. That
+misses a bar I set before the first test, and the repo reports the miss instead of
+moving the bar.
 """
 
 [[project.number]]

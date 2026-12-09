@@ -7,7 +7,7 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 
 - `credit-risk-scorecard` at `1bbbe19916034ec861d8937163a9bf368a69d874`: `reports/metrics.json`, `reports/gender_check.json`, `reports/weighting_check.json` and `CLAIMS.md`
 - `bank-filings-rag` at `df3968770af4aa58b01a66428721bc714e1c09c8`: `reports/metrics.json` and `CLAIMS.md`
-- `second-look` at `a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc`: `reports/metrics.json` and `CLAIMS.md`
+- `second-look` at `09792d4eb2516ff41600fc732f569edcba776729`: `reports/metrics.json` and `CLAIMS.md`
 - `nyc-rideshare-congestion` at `d6da0151ac460ec00804722d441d2d0e098a821d`: `reports/load_summary.json`, `reports/extended.json` and `CLAIMS.md`
 - `bank-var-backtest` at `fc26069e87f12def2b1bb179f23d24c69d7dd8d1`: `reports/metrics.json` and `CLAIMS.md`
 - `pillar3-pd-backtest` at `7df678482c594aae6a6b609bcf0a23f61df339bd`: `reports/backtest_summary.json` and `CLAIMS.md`

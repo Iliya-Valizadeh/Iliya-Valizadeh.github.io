@@ -90,3 +90,21 @@ decimals = 3
     fetcher = OfflineFetcher(FIXTURES)
     with pytest.raises(RenderError):
         allowed_values(config, fetcher)
+
+
+def test_percent_number_matches_a_fraction_in_the_claims_cell() -> None:
+    import build as build_module
+    from scripts.shared.render_readme import NumberConfig
+
+    cfg = NumberConfig(
+        id="x", path="p", row="r", decimals=1, percent=True, thousands=False, synthetic=False
+    )
+    cell = "0.9589 (0.9474 to 0.9695)"
+    assert build_module.cell_matches(cell, "95.9%", cfg)
+    assert build_module.cell_matches(cell, "94.7%", cfg)
+    assert not build_module.cell_matches(cell, "95.8%", cfg)
+    plain = NumberConfig(
+        id="y", path="p", row="r", decimals=3, percent=False, thousands=False, synthetic=False
+    )
+    assert build_module.cell_matches(cell, "0.959", plain)
+    assert not build_module.cell_matches(cell, "0.960", plain)

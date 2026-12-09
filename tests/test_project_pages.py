@@ -97,7 +97,7 @@ def test_bank_page_numbers_come_from_the_fixtures(built: tuple[Path, Path]) -> N
 
 def test_second_look_page_leads_with_the_failed_bar(built: tuple[Path, Path]) -> None:
     md = _md(built, "second-look")
-    for text in ("0.861", "0.90", "0.4589", "0.50"):
+    for text in ("0.959", "0.90", "0.4596", "0.50"):
         assert text in md, text
     assert "did not pass the bar" in md
 

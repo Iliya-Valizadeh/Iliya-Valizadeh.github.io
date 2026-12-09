@@ -54,7 +54,7 @@ import sys
 import tomllib
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
@@ -66,6 +66,7 @@ ROOT = Path(__file__).resolve().parent
 
 from scripts.shared.render_readme import (  # noqa: E402
     GITHUB_USER,
+    VALUE_NUMBER_RE,  # noqa: E402
     ClaimRow,
     Fetcher,
     NumberConfig,
@@ -358,7 +359,23 @@ def cell_matches(value_cell: str, formatted: str, number: NumberConfig) -> bool:
     """The shared Value-cell match, reading "307,511" as one number for `thousands`."""
     if number.thousands:
         value_cell = CELL_NUMBER_RE.sub(lambda m: m.group(0).replace(",", ""), value_cell)
-    return value_cell_matches(value_cell, formatted, number)
+    if value_cell_matches(value_cell, formatted, number):
+        return True
+    # CLAIMS.md may write a number to more places than the page shows (0.9589 where the
+    # page says 0.959, or 95.9% for a share). Match when the cell's number, scaled for a
+    # percent, rounds to what the page shows.
+    target = Decimal(formatted.rstrip("%").replace(",", ""))
+    step = Decimal(1).scaleb(-number.decimals)
+    scale = Decimal(100) if number.percent else Decimal(1)
+    for m in VALUE_NUMBER_RE.finditer(value_cell):
+        if m.group(0).endswith("%"):
+            continue
+        shown = (Decimal(m.group(0).replace(",", "")) * scale).quantize(
+            step, rounding=ROUND_HALF_UP
+        )
+        if shown == target:
+            return True
+    return False
 
 
 def row_value(rows: list[ClaimRow], entry: RowNumber, repo: str) -> str:
