@@ -10,6 +10,8 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 - `second-look` at `a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc`: `reports/metrics.json` and `CLAIMS.md`
 - `nyc-rideshare-congestion` at `d6da0151ac460ec00804722d441d2d0e098a821d`: `reports/load_summary.json`, `reports/extended.json` and `CLAIMS.md`
 - `bank-var-backtest` at `fc26069e87f12def2b1bb179f23d24c69d7dd8d1`: `reports/metrics.json` and `CLAIMS.md`
+- `pillar3-pd-backtest` at `7df678482c594aae6a6b609bcf0a23f61df339bd`: `reports/backtest_summary.json` and `CLAIMS.md`
+- `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `reports/metrics.json` and `CLAIMS.md`
 
-All five are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
+All seven are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
 and `.github` have no fixture, because the site reads no numbers from them.
