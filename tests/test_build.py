@@ -68,10 +68,11 @@ def test_static_is_copied(built_site: Path) -> None:
 def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path) -> None:
     sources = json.loads((built_site / "sources.json").read_text(encoding="utf-8"))
     assert sources == {
-        "credit-risk-scorecard": "35a17fd2454ced157bdab00dc6b0301e67893240",
-        "bank-filings-rag": "45246f8af21e907912d5611ccadb9158315255a3",
-        "second-look": "0da821d9af2c15782d4e60abfd54572c1d34d0be",
-        "nyc-rideshare-congestion": "716ff09fb8cae82db31ae9c9cb8a5671a5bf092d",
+        "credit-risk-scorecard": "1bbbe19916034ec861d8937163a9bf368a69d874",
+        "bank-filings-rag": "df3968770af4aa58b01a66428721bc714e1c09c8",
+        "second-look": "a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc",
+        "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
+        "bank-var-backtest": "fc26069e87f12def2b1bb179f23d24c69d7dd8d1",
     }
 
 

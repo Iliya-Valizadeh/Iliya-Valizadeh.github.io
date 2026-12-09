@@ -16,10 +16,20 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Questions checked by script only (30 rows minus the 12 marked `hand`) | 18 | `eval/gold_check.md` | `python -m eval.check_gold` |
 | New questions that pass the stricter label-and-figure check, of 20 (Check 2 table, `ok` rows) | 18 | `eval/gold_check.md` | `python -m eval.check_gold` |
 | Questions where the answer-text check finds the answer, of 30 (Check 1 table, `ok` rows; Q8 and Q10 are not checkable) | 28 | `eval/gold_check.md` | `python -m eval.check_gold` |
-| Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, 12 questions, with its 95% interval | 0.58 (0.33 to 0.83) | `reports/metrics.json#headline.model` | `make eval` |
-| [Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, 12 questions, with its 95% interval | 0.25 (0.00 to 0.50) | `reports/metrics.json#headline.baseline` | `make eval` |
+| Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval | 0.70 (0.53 to 0.87) | `reports/metrics.json#headline.model` | `make eval` |
+| [Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, all 30 questions, with its 95% interval | 0.50 (0.33 to 0.70) | `reports/metrics.json#headline.baseline` | `make eval` |
+| [Paired gap](docs/glossary.md#paired-gap) in hit@5 (headline minus baseline), all 30 questions, with its 95% [bootstrap](docs/glossary.md#bootstrap) interval | 0.20 (0.03 to 0.40) | `reports/metrics.json#headline.paired_gap` | `make eval` |
+| Questions only the headline setup found, all 30 | 8 | `reports/metrics.json#headline.paired_gap.only_model` | `make eval` |
+| Questions only the baseline found, all 30 | 2 | `reports/metrics.json#headline.paired_gap.only_baseline` | `make eval` |
+| [Exact test](docs/glossary.md#exact-test) (McNemar) two-sided p-value for that gap, all 30 questions | 0.109 | `reports/metrics.json#headline.paired_gap.p_value` | `make eval` |
+| hit@5, whole pages + hybrid, the 12 hand-checked questions, with its 95% interval | 0.58 (0.33 to 0.83) | `reports/metrics.json#hand_checked.model` | `make eval` |
+| hit@5, fixed chunks + dense (baseline), the 12 hand-checked questions, with its 95% interval | 0.25 (0.00 to 0.50) | `reports/metrics.json#hand_checked.baseline` | `make eval` |
+| Paired gap in hit@5, the 12 hand-checked questions, with its 95% bootstrap interval | 0.33 (0.08 to 0.58) | `reports/metrics.json#hand_checked.paired_gap` | `make eval` |
+| Questions only the headline setup found, the 12 hand-checked | 4 | `reports/metrics.json#hand_checked.paired_gap.only_model` | `make eval` |
+| Questions only the baseline found, the 12 hand-checked | 0 | `reports/metrics.json#hand_checked.paired_gap.only_baseline` | `make eval` |
+| Exact test two-sided p-value for that gap, the 12 hand-checked questions | 0.125 | `reports/metrics.json#hand_checked.paired_gap.p_value` | `make eval` |
 | hit@5, whole pages + dense, 12 questions, with its 95% interval | 0.50 (0.25 to 0.75) | `reports/metrics.json#results.6.verified.hit_at_k` | `make eval` |
-| hit@5, whole pages + hybrid, all 30 questions | 0.70 | `reports/metrics.json#results.8.all.hit_at_k` | `make eval` |
+| hit@5, whole pages + dense, all 30 questions, with its 95% interval | 0.57 (0.40 to 0.73) | `reports/metrics.json#results.6.all.hit_at_k` | `make eval` |
 | hit@5, fixed chunks + hybrid, all 30 questions | 0.67 | `reports/metrics.json#results.2.all.hit_at_k` | `make eval` |
 | Confidence level for every interval | 95% | `reports/metrics.json#interval.level` | `make eval` |
 | [Bootstrap](docs/glossary.md#bootstrap) resamples for every interval | 1,000 | `reports/metrics.json#interval.resamples` | `make eval` |
@@ -30,7 +40,7 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | [Embedding](docs/glossary.md#embedding) model's word-piece limit | 256 | `reports/error_analysis.md` | worked out in `notebooks/01_explore.ipynb` |
 | Median word pieces per page (980.5, rounded) | 981 | `reports/error_analysis.md` | worked out in `notebooks/01_explore.ipynb` |
 | Pages longer than the word-piece limit | 96% | `reports/error_analysis.md` | worked out in `notebooks/01_explore.ipynb` |
-| Test coverage floor (`--cov-fail-under`) | 47% | `pyproject.toml` | `grep cov-fail-under pyproject.toml` |
+| Test coverage floor (`--cov-fail-under`) | 80% | `pyproject.toml` | `grep cov-fail-under pyproject.toml` |
 | Q1 answer, net income figure (id 1, `answer_any`) | 16.2 | `eval/gold_qa.jsonl` | hand-authored, checked by `python -m eval.check_gold` |
 | Q1 answer-key page (id 1, `source_pages`) | 23 | `eval/gold_qa.jsonl` | hand-authored, checked by `python -m eval.check_gold` |
 | Pages that mention the net income figure, documented in the module docstring | 13 | `eval/metrics.py` | documented in the source, not regenerated |

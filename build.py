@@ -284,6 +284,10 @@ def fetch_numbers(
                     f"'{row.source}' does not cover {file}#{number.path}"
                 )
             formatted = format_number(json_number(results.get(file), number.path), number)
+            if number.id.endswith("_abs"):
+                # An id ending in `_abs` is shown as a size, because the prose says
+                # "fell" or "lower"; CLAIMS.md writes the same number without a sign.
+                formatted = formatted.removeprefix("-")
             if not cell_matches(row.value, formatted, number):
                 raise RenderError(
                     f"{repo}: {number.id} = {formatted} is not in CLAIMS.md "

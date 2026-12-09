@@ -52,15 +52,24 @@ def test_home_leads_with_the_three_featured_projects_in_order(built: tuple[Path,
 
 def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<li id="([^"]+)">', _home(built))
-    assert ids == ["second-look", "household-credit-stress", "ds-project-standard"]
+    assert ids == [
+        "second-look",
+        "bank-var-backtest",
+        "household-credit-stress",
+        "ds-project-standard",
+    ]
 
 
 def test_home_numbers_come_from_the_fixtures(built: tuple[Path, Path]) -> None:
     html = _home(built)
-    assert ">ROC-AUC</a> of 0.769 on the test set (95% interval 0.762 to 0.775)" in html
-    assert "0.58 of the time (95% interval 0.33 to 0.83)" in html
-    assert "kept 532,128,361 rows and set aside 114,113 rows" in html
-    assert "The congestion pricing result is still to come." in html
+    assert "Brier score was 0.0672" in html
+    assert "was 0.769" in html
+    assert "70% of the time, against 50%" in html
+    assert "exact-test p = 0.109" in html
+    assert "kept 904,515,562 rows" in html
+    assert "fell 6.7% more" in html
+    assert "The interval includes zero" in html
+    assert "I'm in York's co-op program" not in html
 
 
 def test_home_charts_link_their_source_files(built: tuple[Path, Path]) -> None:
@@ -85,15 +94,14 @@ def test_home_links_the_live_tool_and_the_resume(built: tuple[Path, Path]) -> No
 
 def test_home_says_co_op_and_dates(built: tuple[Path, Path]) -> None:
     html = _home(built)
-    assert "in York&#x27;s co-op program." in html or "in York's co-op program." in html
-    assert "Winter 2027 co-op" in html
-    assert "Summer 2027 internship" in html
+    assert "in York&#x27;s co-op program" not in html and "in York's co-op program" not in html
+    assert "Seeking a Winter 2027 internship, or a Summer 2027 internship or co-op." in html
     assert "April 2028" in html
     assert "co-op stream" not in html
 
 
 def test_home_shows_the_failed_bar_from_metrics(built: tuple[Path, Path]) -> None:
-    assert "under the bar I set before the first test" in _home(built)
+    assert "it also missed two bars I set before the first test" in " ".join(_home(built).split())
 
 
 def test_home_has_none_of_the_removed_decoration(built: tuple[Path, Path]) -> None:
