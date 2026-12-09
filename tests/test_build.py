@@ -73,6 +73,8 @@ def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path
         "second-look": "a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc",
         "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
         "bank-var-backtest": "fc26069e87f12def2b1bb179f23d24c69d7dd8d1",
+        "pillar3-pd-backtest": "7df678482c594aae6a6b609bcf0a23f61df339bd",
+        "loan-vintage-monitor": "c361773f8112b3b1547e12c74adeb8c2bc8bb3e0",
     }
 
 

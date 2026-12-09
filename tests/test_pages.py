@@ -55,6 +55,8 @@ def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path])
     assert ids == [
         "second-look",
         "bank-var-backtest",
+        "pillar3-pd-backtest",
+        "loan-vintage-monitor",
         "household-credit-stress",
         "ds-project-standard",
     ]

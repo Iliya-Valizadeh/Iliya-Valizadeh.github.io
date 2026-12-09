@@ -809,6 +809,101 @@ row = "Banks, normal 250"
 decimals = 0
 
 [[project]]
+repo = "pillar3-pd-backtest"
+kind = "other"
+metrics_file = "reports/backtest_summary.json"
+title = "Pillar 3 PD backtest"
+summary = """
+Tests the default rates five big Canadian banks predicted for each retail borrower
+group against the defaults they later reported, from public Pillar 3 tables. Of
+{{ pillar3_pd_backtest.bands }} bands in fiscal 2025, {{ pillar3_pd_backtest.amber_or_red }}
+came out amber or red. That does not show a wrong PD: if defaults share one bad year of
+the size Basel's retail rules assume, {{ pillar3_pd_backtest.expected_shared }} would be
+expected even if every PD were right, and {{ pillar3_pd_backtest.fewer }} of
+{{ pillar3_pd_backtest.portfolios }} portfolios had fewer defaults than predicted.
+"""
+
+[[project.number]]
+id = "pillar3_pd_backtest.bands"
+path = "overall.1.bands_tested"
+row = "Retail PD bands tested, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.amber_or_red"
+path = "overall.1.amber_or_red"
+row = "Amber plus red bands, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.expected_shared"
+path = "overall.1.expected_amber_or_red_basel_rho"
+row = "Amber or red bands expected by chance if defaults share one shock of Basel's retail size, fiscal 2025"
+decimals = 1
+
+[[project.number]]
+id = "pillar3_pd_backtest.fewer"
+path = "overall.1.portfolios_fewer_defaults_than_pd"
+row = "Portfolios with fewer defaults than the PDs predicted, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.portfolios"
+path = "overall.1.portfolios"
+row = "Retail portfolios with at least one tested band, fiscal 2025"
+decimals = 0
+
+[[project]]
+repo = "loan-vintage-monitor"
+kind = "other"
+metrics_file = "reports/metrics.json"
+title = "Loan vintage monitor"
+summary = """
+Trains a binned scorecard and LightGBM on LendingClub loans issued up to 2012, then
+scores loans from 2014 and 2015. Out of time they rank borrowers almost the same
+(ROC-AUC {{ loan_vintage_monitor.scorecard_auc }} and {{ loan_vintage_monitor.lightgbm_auc }}).
+The paired gap's upper end is {{ loan_vintage_monitor.gap_hi }}, under the plan's bar of
+{{ loan_vintage_monitor.bar }}, so LightGBM was not worth using. Both models lose
+ranking power out of time ({{ loan_vintage_monitor.drop_scorecard }} and
+{{ loan_vintage_monitor.drop_lightgbm }} ROC-AUC). It covers one public lender's loans, not live data.
+"""
+
+[[project.number]]
+id = "loan_vintage_monitor.scorecard_auc"
+path = "roc_auc.out_of_time.scorecard"
+row = "[ROC-AUC](docs/glossary.md#roc-auc) in time and out of time, scorecard and LightGBM"
+decimals = 3
+
+[[project.number]]
+id = "loan_vintage_monitor.lightgbm_auc"
+path = "roc_auc.out_of_time.lightgbm"
+row = "[ROC-AUC](docs/glossary.md#roc-auc) in time and out of time, scorecard and LightGBM"
+decimals = 3
+
+[[project.number]]
+id = "loan_vintage_monitor.gap_hi"
+path = "roc_auc.gap_lightgbm_minus_scorecard_ci.hi"
+row = "Upper end of the paired gap interval (LightGBM minus scorecard)"
+decimals = 4
+
+[[project.number]]
+id = "loan_vintage_monitor.drop_scorecard"
+path = "roc_auc.drop_in_time_to_out_of_time.scorecard"
+row = "Drop in ROC-AUC from in time to out of time (scorecard, LightGBM)"
+decimals = 3
+
+[[project.number]]
+id = "loan_vintage_monitor.drop_lightgbm"
+path = "roc_auc.drop_in_time_to_out_of_time.lightgbm"
+row = "Drop in ROC-AUC from in time to out of time (scorecard, LightGBM)"
+decimals = 3
+
+[[project.row_number]]
+id = "loan_vintage_monitor.bar"
+row = "[ROC-AUC](docs/glossary.md#roc-auc) gap that matters, in the plan"
+index = 0
+
+[[project]]
 repo = "household-credit-stress"
 kind = "other"
 metrics = false
