@@ -916,6 +916,28 @@ been checked yet.
 """
 
 [[project]]
+repo = "retail-demand-forecast"
+kind = "other"
+metrics = false
+title = "Home improvement sales forecast"
+summary = """
+A six month forecast of Canadian home improvement sales from Statistics Canada data,
+served through a small tested web API. A plain "same month last year" method beat
+Holt-Winters, gradient boosting and a small Keras network, so it is the one in use.
+"""
+
+[[project]]
+repo = "sba-loan-losses"
+kind = "other"
+metrics = false
+title = "Small business loan losses"
+summary = """
+Which US government backed small business loans lose the most money. The same
+summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three
+versions are checked against each other.
+"""
+
+[[project]]
 repo = "ds-project-standard"
 kind = "other"
 metrics = false
