@@ -53,14 +53,15 @@ def test_home_leads_with_the_three_featured_projects_in_order(built: tuple[Path,
 def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<li id="([^"]+)">', _home(built))
     assert ids == [
+        "retail-search-ranking",
+        "retail-demand-forecast",
+        "ab-testing-toolkit",
+        "sba-loan-losses",
         "second-look",
         "bank-var-backtest",
         "pillar3-pd-backtest",
         "loan-vintage-monitor",
         "household-credit-stress",
-        "retail-search-ranking",
-        "retail-demand-forecast",
-        "sba-loan-losses",
         "ds-project-standard",
     ]
 
