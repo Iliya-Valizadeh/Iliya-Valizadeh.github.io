@@ -68,8 +68,7 @@ def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path])
 
 def test_home_numbers_come_from_the_fixtures(built: tuple[Path, Path]) -> None:
     html = _home(built)
-    assert "Brier score was 0.0672" in html
-    assert "was 0.769" in html
+    assert "from 0.769 to\n0.782" in html or "from 0.769 to 0.782" in html
     assert "70% of the time, against 50%" in html
     assert "exact-test p = 0.109" in html
     assert "kept 904,515,562 rows" in html

@@ -297,13 +297,13 @@ Ranks loan applicants by the risk that they miss payments, on the public Home Cr
 data, then turns that score into a probability.
 """
 result = """
-Trained without class weights, LightGBM was already calibrated on the test set: its
-Brier score was {{ credit_risk_scorecard.unweighted_brier }} and its
+Adding each applicant's history raised LightGBM's
 [ROC-AUC](https://github.com/Iliya-Valizadeh/credit-risk-scorecard/blob/main/docs/glossary.md#roc-auc)
-was {{ credit_risk_scorecard.unweighted_roc_auc }}. I then checked the class weighting
-I had used first. It did not help the ranking: the paired interval for the ROC-AUC
-difference includes zero. Its only visible effect was the miscalibrated scores shown
-below, which a second step had to fix.
+on the test set from {{ credit_risk_scorecard.base_roc_auc }} to
+{{ credit_risk_scorecard.tuned_roc_auc }}. The history is credits at other lenders,
+earlier applications and past payments. Each table adds a little on its own, and the
+paired interval for the total gain excludes zero. Settings were picked by
+cross-validation on the training part, so the test set was scored once.
 """
 chart = "credit-risk-scorecard-calibration.png"
 chart_source = "reports/figures/calibration.png"
@@ -315,6 +315,20 @@ With class weighting, the raw model (blue) said the average chance of default wa
 {{ credit_risk_scorecard.isotonic_mean_pd }}.
 """
 page = "projects/credit-risk-scorecard.html"
+
+[[project.number]]
+id = "credit_risk_scorecard.base_roc_auc"
+file = "reports/history_check.json"
+path = "arms.base.roc_auc"
+row = "History ablation (per model: ROC-AUC, interval, PR-AUC, interval, Brier, interval; CV ROC-AUC for the last two)"
+decimals = 3
+
+[[project.number]]
+id = "credit_risk_scorecard.tuned_roc_auc"
+file = "reports/history_check.json"
+path = "arms.all, tuned.roc_auc"
+row = "History ablation (per model: ROC-AUC, interval, PR-AUC, interval, Brier, interval; CV ROC-AUC for the last two)"
+decimals = 3
 
 [[project.number]]
 id = "credit_risk_scorecard.unweighted_brier"
