@@ -916,6 +916,17 @@ been checked yet.
 """
 
 [[project]]
+repo = "retail-search-ranking"
+kind = "other"
+metrics = false
+title = "Product search ranking"
+summary = """
+Ranks products for real shopping queries with keyword match, sentence embeddings and
+a LightGBM ranker. I sorted the worst failures by hand, fixed the biggest group (queries
+like "laptop not chromebook") and checked the fix on fresh queries before claiming it.
+"""
+
+[[project]]
 repo = "retail-demand-forecast"
 kind = "other"
 metrics = false
