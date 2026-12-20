@@ -617,6 +617,50 @@ decimals = 1
 percent = true
 
 [[project]]
+repo = "retail-search-ranking"
+kind = "other"
+metrics = false
+title = "Product search ranking"
+summary = """
+Ranks products for real shopping queries with keyword match, sentence embeddings and
+a LightGBM ranker. I sorted the worst failures by hand, fixed the biggest group (queries
+like "laptop not chromebook") and checked the fix on fresh queries before claiming it.
+"""
+
+[[project]]
+repo = "retail-demand-forecast"
+kind = "other"
+metrics = false
+title = "Home improvement sales forecast"
+summary = """
+A six month forecast of Canadian home improvement sales from Statistics Canada data,
+served through a small tested web API. A plain "same month last year" method missed by
+2.8% on average, less than Holt-Winters, gradient boosting or a small Keras network.
+"""
+
+[[project]]
+repo = "ab-testing-toolkit"
+kind = "other"
+metrics = false
+title = "A/B test reading toolkit"
+summary = """
+Small tested tools for reading A/B tests, then a real retail email experiment read end
+to end. The men's email did better than the women's email on visits and spend, even for
+customers who had only bought women's items.
+"""
+
+[[project]]
+repo = "sba-loan-losses"
+kind = "other"
+metrics = false
+title = "Small business loan losses"
+summary = """
+Which US government backed small business loans lose the most money. The same
+summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three
+versions are checked against each other.
+"""
+
+[[project]]
 repo = "second-look"
 kind = "other"
 live_url = "https://iliya-valizadeh.github.io/second-look/"
@@ -911,41 +955,8 @@ metrics = false
 title = "Household credit stress"
 summary = """
 A stress test for Canadian mortgage arrears. It forecasts each month before the
-official numbers come out, then grades its own forecasts in public. None of them has
-been checked yet.
-"""
-
-[[project]]
-repo = "retail-search-ranking"
-kind = "other"
-metrics = false
-title = "Product search ranking"
-summary = """
-Ranks products for real shopping queries with keyword match, sentence embeddings and
-a LightGBM ranker. I sorted the worst failures by hand, fixed the biggest group (queries
-like "laptop not chromebook") and checked the fix on fresh queries before claiming it.
-"""
-
-[[project]]
-repo = "retail-demand-forecast"
-kind = "other"
-metrics = false
-title = "Home improvement sales forecast"
-summary = """
-A six month forecast of Canadian home improvement sales from Statistics Canada data,
-served through a small tested web API. A plain "same month last year" method beat
-Holt-Winters, gradient boosting and a small Keras network, so it is the one in use.
-"""
-
-[[project]]
-repo = "sba-loan-losses"
-kind = "other"
-metrics = false
-title = "Small business loan losses"
-summary = """
-Which US government backed small business loans lose the most money. The same
-summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three
-versions are checked against each other.
+official numbers come out, so each forecast can be graded in public against the real
+figure when it lands.
 """
 
 [[project]]
