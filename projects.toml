@@ -644,9 +644,9 @@ kind = "other"
 metrics = false
 title = "A/B test reading toolkit"
 summary = """
-Small tested tools for reading A/B tests, then a real 64,000 customer email experiment
-read end to end. The men's email lifted visits by 7.7 points against no email, and it
-did better than the women's email even for customers who only bought women's items.
+Small tested tools for reading A/B tests, then a real retail email experiment read end
+to end. The men's email did better than the women's email on visits and spend, even for
+customers who had only bought women's items.
 """
 
 [[project]]
