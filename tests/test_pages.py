@@ -47,7 +47,7 @@ def _numbers() -> build_module.Numbers:
 
 def test_home_leads_with_the_three_featured_projects_in_order(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<article class="project" id="([^"]+)">', _home(built))
-    assert ids == ["nyc-rideshare-congestion", "bank-filings-rag", "credit-risk-scorecard"]
+    assert ids == ["credit-risk-scorecard", "bank-filings-rag", "nyc-rideshare-congestion"]
 
 
 def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path]) -> None:
