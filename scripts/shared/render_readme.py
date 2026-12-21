@@ -76,6 +76,8 @@ class NumberConfig:
     percent: bool
     thousands: bool
     synthetic: bool = False
+    absolute: bool = False
+    file: str = ""
 
 
 @dataclass(frozen=True)
@@ -109,6 +111,8 @@ def load_config(path: Path) -> list[ProjectConfig]:
                 percent=bool(n.get("percent", False)),
                 thousands=bool(n.get("thousands", False)),
                 synthetic=bool(n.get("synthetic", False)),
+                absolute=bool(n.get("absolute", False)),
+                file=str(n.get("file", "")),
             )
             for n in p.get("number", [])
         )
@@ -194,6 +198,8 @@ def json_value(data: Any, path: str) -> Decimal:
     for part in path.split("."):
         if isinstance(node, dict) and part in node:
             node = node[part]
+        elif isinstance(node, list) and part.isdigit() and int(part) < len(node):
+            node = node[int(part)]
         else:
             raise RenderError(f"path '{path}' not found in metrics file")
     if isinstance(node, bool) or not isinstance(node, int | float):
@@ -257,7 +263,7 @@ class OnlineFetcher(Fetcher):
     def commit(self, repo: str) -> str:
         url = f"https://github.com/{GITHUB_USER}/{repo}"
         result = subprocess.run(
-            ["git", "ls-remote", url, "refs/heads/main"],
+            ["git", "ls-remote", url, "HEAD"],
             capture_output=True,
             text=True,
             timeout=30,
@@ -265,7 +271,7 @@ class OnlineFetcher(Fetcher):
         )
         line = result.stdout.strip()
         if not line:
-            raise RenderError(f"{repo}: 'git ls-remote' found no main branch at {url}")
+            raise RenderError(f"{repo}: 'git ls-remote' found no default branch at {url}")
         return line.split()[0]
 
     def read(self, repo: str, commit: str, file: str) -> str:
@@ -330,21 +336,25 @@ def render(
             continue
         commit = fetcher.commit(project.repo)
         sources[project.repo] = commit
-        metrics = json.loads(fetcher.read(project.repo, commit, project.metrics_file))
         claim_rows = parse_claims_table(fetcher.read(project.repo, commit, "CLAIMS.md"))
+        loaded: dict[str, Any] = {}
 
         for number in project.numbers:
+            source_file = number.file or project.metrics_file
+            if source_file not in loaded:
+                loaded[source_file] = json.loads(fetcher.read(project.repo, commit, source_file))
             row = next((r for r in claim_rows if r.claim.strip() == number.row.strip()), None)
             if row is None:
                 raise RenderError(
                     f"{project.repo}: CLAIMS.md has no row '{number.row}' for {number.id}"
                 )
-            if not source_matches(row.source, project.metrics_file, number.path):
+            if not source_matches(row.source, source_file, number.path):
                 raise RenderError(
                     f"{project.repo}: CLAIMS.md row '{number.row}' Source "
                     f"'{row.source}' does not cover {number.path}"
                 )
-            formatted = format_number(json_value(metrics, number.path), number)
+            raw = json_value(loaded[source_file], number.path)
+            formatted = format_number(abs(raw) if number.absolute else raw, number)
             if not value_cell_matches(row.value, formatted, number):
                 raise RenderError(
                     f"{project.repo}: {number.id} = {formatted} is not in CLAIMS.md "
@@ -395,6 +405,11 @@ def main(argv: list[str] | None = None) -> int:
     sources_text = json.dumps(sources, indent=2, sort_keys=True) + "\n"
     current_sources = sources_path.read_text(encoding="utf-8") if sources_path.is_file() else None
     sources_changed = current_sources != sources_text
+    if args.offline:
+        # The fixtures pin older commits than each source repo's main, so an offline
+        # render can never reproduce the live commit list. Offline mode answers one
+        # question only: does README.md come out byte for byte the same?
+        sources_changed = False
 
     if args.check:
         if readme_changed or sources_changed:
@@ -422,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print("README.md already up to date, not written")
 
-    if sources_changed:
+    if sources_changed and not args.offline:
         sources_path.parent.mkdir(parents=True, exist_ok=True)
         sources_path.write_text(sources_text, encoding="utf-8", newline="\n")
         print("wrote data/sources.json")
