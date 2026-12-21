@@ -670,10 +670,39 @@ kind = "other"
 metrics = false
 title = "Small business loan losses"
 summary = """
-Which US government backed small business loans lose the most money. The same
-summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three
-versions are checked against each other.
+Which US government backed small business loans lose the most money. Short loans (up
+to 7 years) lost {{ sba_loan_losses.short_rate }} cents per dollar lent, against
+{{ sba_loan_losses.long_rate }} cents for loans over 10 years. The gap is
+{{ sba_loan_losses.gap }} cents, with a bootstrap interval of
+{{ sba_loan_losses.gap_lo }} to {{ sba_loan_losses.gap_hi }}. The same summaries are
+built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are
+checked against each other.
 """
+
+[[project.row_number]]
+id = "sba_loan_losses.short_rate"
+row = "Up to 7 years"
+index = 0
+
+[[project.row_number]]
+id = "sba_loan_losses.long_rate"
+row = "Over 10 years"
+index = 0
+
+[[project.row_number]]
+id = "sba_loan_losses.gap"
+row = "Short minus long gap, with 95% interval"
+index = 0
+
+[[project.row_number]]
+id = "sba_loan_losses.gap_lo"
+row = "Short minus long gap, with 95% interval"
+index = 1
+
+[[project.row_number]]
+id = "sba_loan_losses.gap_hi"
+row = "Short minus long gap, with 95% interval"
+index = 2
 
 [[project]]
 repo = "second-look"
