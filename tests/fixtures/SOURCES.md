@@ -13,7 +13,7 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 - `pillar3-pd-backtest` at `7df678482c594aae6a6b609bcf0a23f61df339bd`: `reports/backtest_summary.json` and `CLAIMS.md`
 - `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `reports/metrics.json` and `CLAIMS.md`
 - `sba-loan-losses` at `3268d40deefd56cf2dc94d6f2b50c2cb9c01ff0b` (`master`): `CLAIMS.md`
-- `retail-demand-forecast` at `fac9f73e315506093d9b1b7d40307c876d01e491`: `live_check.json`, `results.json` and `CLAIMS.md`
+- `retail-demand-forecast` at `0ed979d2b5b2e94f9f5b0dfe835806345d67a219`: `live_check.json`, `results_global.json` and `CLAIMS.md`
 
 All nine are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
 and `.github` have no fixture, because the site reads no numbers from them.
