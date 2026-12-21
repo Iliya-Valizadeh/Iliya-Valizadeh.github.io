@@ -43,12 +43,12 @@ Airflow job.
 """
 result = """
 I publish each forecast before the real number exists, and a monthly job scores it. The first
-one, home improvement sales for October 2026, missed by {{ retail_demand_forecast.live_miss_abs }}%. The next six months for all
+one, home improvement sales for October 2026, came within {{ retail_demand_forecast.live_miss_abs }}%. The next six months for all
 {{ retail_demand_forecast.series }} series are
 [already public](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_all_series.csv)
 and waiting for the real figures. One scored month proves little on its own.
 
-In past data, one shared model missed by {{ retail_demand_forecast.model_miss }}% on average, against {{ retail_demand_forecast.simple_miss }}% for a plain "same
+In past data, one shared model cut the average error to {{ retail_demand_forecast.model_miss }}% from {{ retail_demand_forecast.simple_miss }}% for a plain "same
 month last year" rule, and it did better on {{ retail_demand_forecast.wins }} of the {{ retail_demand_forecast.series }} series. It did worse on home
 improvement stores, so that forecast still uses the plain rule. The series overlap, because
 Canada is the sum of its provinces.
