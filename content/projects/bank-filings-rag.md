@@ -7,6 +7,12 @@ A tool that answers questions about RBC's 2024 Annual Report and names the page 
 answer came from. The part I cared about most was measuring how often it finds the
 right page.
 
+This page is about the first version, tested on one report. The current version covers
+RBC, TD and BMO and was scored on {{ bank_filings_rag.n_test }} separate test questions. It
+found the right page for {{ bank_filings_rag.new_hit5 }} of them, up from
+{{ bank_filings_rag.old_hit5 }}. The
+[README](https://github.com/Iliya-Valizadeh/bank-filings-rag#readme) has the details.
+
 <!-- slot: main -->
 ## The problem
 

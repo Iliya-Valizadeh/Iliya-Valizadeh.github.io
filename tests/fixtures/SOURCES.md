@@ -6,13 +6,14 @@ refresh a fixture, copy the file again from a newer commit and update the commit
 here; nothing else in the tests needs to change unless the file's shape changed too.
 
 - `credit-risk-scorecard` at `b62a745f6872b9c3601a22f8db7e5a95ac77d316`: `reports/metrics.json`, `reports/gender_check.json`, `reports/weighting_check.json`, `reports/v2_final.json` (as `reports_v2_final.json`) and `CLAIMS.md`
-- `bank-filings-rag` at `df3968770af4aa58b01a66428721bc714e1c09c8`: `reports/metrics.json` and `CLAIMS.md`
+- `bank-filings-rag` at `ccb5875811cadb7a41bf6b85727588496ab9b78a`: `CLAIMS.md`, `reports/metrics.json`, `reports/retrieval_test_v2.json`, `reports/question_counts.json`
 - `second-look` at `09792d4eb2516ff41600fc732f569edcba776729`: `reports/metrics.json` and `CLAIMS.md`
 - `nyc-rideshare-congestion` at `d6da0151ac460ec00804722d441d2d0e098a821d`: `reports/load_summary.json`, `reports/extended.json` and `CLAIMS.md`
 - `bank-var-backtest` at `fc26069e87f12def2b1bb179f23d24c69d7dd8d1`: `reports/metrics.json` and `CLAIMS.md`
 - `pillar3-pd-backtest` at `7df678482c594aae6a6b609bcf0a23f61df339bd`: `reports/backtest_summary.json` and `CLAIMS.md`
 - `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `reports/metrics.json` and `CLAIMS.md`
 - `sba-loan-losses` at `3268d40deefd56cf2dc94d6f2b50c2cb9c01ff0b` (`master`): `CLAIMS.md`
+- `retail-demand-forecast` at `3b20e7f0d186b3a25f4cf6dec465c2f9c2717092`: `live_check.json`, `results.json` and `CLAIMS.md`
 
-All eight are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
+All nine are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
 and `.github` have no fixture, because the site reads no numbers from them.

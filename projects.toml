@@ -32,6 +32,38 @@
 # `metrics = false` means the repo has no results file: no metrics_file and no numbers.
 
 [[project]]
+repo = "retail-demand-forecast"
+kind = "featured"
+metrics_file = "live_check.json"
+title = "Store sales forecasts, published before the real numbers"
+about = """
+Forecasts Canadian home improvement store sales from Statistics Canada data, with the
+tables in BigQuery, Dataform SQL and a tested Airflow job.
+"""
+result = """
+My forecast for October 2026 was public before Statistics Canada released the real
+figure. It missed by {{ retail_demand_forecast.live_miss_abs }}%. That is one month, so it proves
+little on its own. The next six months are
+[already published](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_forecasts.json), and each
+one gets scored when its month arrives. In past data, a plain "same month last year" rule
+missed by {{ retail_demand_forecast.best_miss }}% on average, less than Holt-Winters, gradient
+boosting or two small Keras networks. So the plain rule is the one in use.
+"""
+
+[[project.number]]
+id = "retail_demand_forecast.live_miss_abs"
+path = "scored.0.miss_pct"
+row = "Live check: forecast for Oct 2026, published value, miss, inside the range"
+decimals = 1
+
+[[project.number]]
+id = "retail_demand_forecast.best_miss"
+file = "results.json"
+path = "backtest_mape_pct.Same month last year"
+row = "Average miss, same month last year; Holt-Winters; Keras LSTM; gradient boosting; Keras network"
+decimals = 1
+
+[[project]]
 repo = "credit-risk-scorecard"
 kind = "featured"
 metrics_file = "reports/metrics.json"
@@ -401,71 +433,30 @@ percent = true
 repo = "bank-filings-rag"
 kind = "featured"
 metrics_file = "reports/metrics.json"
-title = "Question answering over a bank annual report"
+title = "Question answering over three bank annual reports"
 about = """
-Answers questions about RBC's 2024 Annual Report and names the page each answer came
-from.
+Answers questions about the annual reports of RBC, TD and BMO and names the page each
+answer came from.
 """
 result = """
-On all {{ bank_filings_rag.n_all }} questions, the best setup (whole pages with hybrid
-search) had the right page in its top five results
-([hit@5](https://github.com/Iliya-Valizadeh/bank-filings-rag/blob/main/docs/glossary.md#hit5))
-{{ bank_filings_rag.headline_pct }} of the time, against {{ bank_filings_rag.headline_baseline_pct }}
-for fixed-size chunks with dense search. The paired gap is {{ bank_filings_rag.gap }}
-({{ bank_filings_rag.interval_level }} interval {{ bank_filings_rag.gap_lo }} to
-{{ bank_filings_rag.gap_hi }}, exact-test p = {{ bank_filings_rag.gap_p }}). That is
-not conclusive: with {{ bank_filings_rag.n_all }} questions, a gap this size can come
-from chance. I have written the protocol for a held-out test on a second bank's report
-and have not run it.
+The right page is in the top five results
+([hit@5](https://github.com/Iliya-Valizadeh/bank-filings-rag/blob/main/docs/glossary.md#hit5)) for
+{{ bank_filings_rag.new_hit5 }} of {{ bank_filings_rag.n_test }} test questions, with an
+interval of {{ bank_filings_rag.new_hit5_lo }} to {{ bank_filings_rag.new_hit5_hi }}. The older
+setup, which searched whole pages, scored {{ bank_filings_rag.old_hit5 }}. The gain came from
+short pieces of text and a second model that reorders the results. A script checked every
+question against the reports, and I checked {{ bank_filings_rag.n_verified }} by hand.
 """
 chart = "bank-filings-rag-hit-at-5.png"
 chart_source = "reports/figures/hit_at_5.png"
 chart_alt = "Bar chart of hit@5 for three ways of splitting the report and three search methods, with error bars. Hybrid search over whole pages has the highest bar, and every error bar overlaps the others."
 chart_caption = """
-Hybrid search (green) scores highest in every split, but the error bars are wide
+From the first test, on one report. Hybrid search (green) scores highest in every split, but the error bars are wide
 because there are few questions.
 """
 page = "projects/bank-filings-rag.html"
 
 # Headline on all 30 questions, and the paired gap (CLAIMS.md rows for the paired test).
-
-[[project.number]]
-id = "bank_filings_rag.headline_pct"
-path = "headline.model.value"
-row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval"
-decimals = 0
-percent = true
-
-[[project.number]]
-id = "bank_filings_rag.headline_baseline_pct"
-path = "headline.baseline.value"
-row = "[Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, all 30 questions, with its 95% interval"
-decimals = 0
-percent = true
-
-[[project.number]]
-id = "bank_filings_rag.gap"
-path = "headline.paired_gap.gap"
-row = "[Paired gap](docs/glossary.md#paired-gap) in hit@5 (headline minus baseline), all 30 questions, with its 95% [bootstrap](docs/glossary.md#bootstrap) interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.gap_lo"
-path = "headline.paired_gap.ci_low"
-row = "[Paired gap](docs/glossary.md#paired-gap) in hit@5 (headline minus baseline), all 30 questions, with its 95% [bootstrap](docs/glossary.md#bootstrap) interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.gap_hi"
-path = "headline.paired_gap.ci_high"
-row = "[Paired gap](docs/glossary.md#paired-gap) in hit@5 (headline minus baseline), all 30 questions, with its 95% [bootstrap](docs/glossary.md#bootstrap) interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.gap_p"
-path = "headline.paired_gap.p_value"
-row = "[Exact test](docs/glossary.md#exact-test) (McNemar) two-sided p-value for that gap, all 30 questions"
-decimals = 3
 
 [[project.number]]
 id = "bank_filings_rag.hit5"
@@ -580,6 +571,41 @@ id = "bank_filings_rag.share_over_limit"
 row = "Pages longer than the word-piece limit"
 index = 0
 
+[[project.number]]
+id = "bank_filings_rag.new_hit5"
+file = "reports/retrieval_test_v2.json"
+path = "setups.final.hit"
+row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.new_hit5_lo"
+file = "reports/retrieval_test_v2.json"
+path = "setups.final.hit_ci.0"
+row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.new_hit5_hi"
+file = "reports/retrieval_test_v2.json"
+path = "setups.final.hit_ci.1"
+row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.old_hit5"
+file = "reports/retrieval_test_v2.json"
+path = "setups.current.hit"
+row = "Retrieval test, old best (whole pages, hybrid): hit@5 and MRR with 95% intervals"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.n_test"
+file = "reports/question_counts.json"
+path = "test"
+row = "Test questions in the verified bank"
+decimals = 0
+
 [[project]]
 repo = "nyc-rideshare-congestion"
 kind = "featured"
@@ -663,17 +689,6 @@ summary = """
 Ranks products for real shopping queries with keyword match, sentence embeddings and
 a LightGBM ranker. I sorted the worst failures by hand, fixed the biggest group (queries
 like "laptop not chromebook") and checked the fix on fresh queries before claiming it.
-"""
-
-[[project]]
-repo = "retail-demand-forecast"
-kind = "other"
-metrics = false
-title = "Home improvement sales forecast"
-summary = """
-A six month forecast of Canadian home improvement sales from Statistics Canada data,
-served through a small tested web API. A plain "same month last year" method missed by
-2.8% on average, less than Holt-Winters, gradient boosting or a small Keras network.
 """
 
 [[project]]

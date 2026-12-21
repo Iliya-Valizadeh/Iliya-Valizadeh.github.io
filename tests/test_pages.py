@@ -45,16 +45,20 @@ def _numbers() -> build_module.Numbers:
 # ------------------------------------------------------------------ the Home page
 
 
-def test_home_leads_with_the_three_featured_projects_in_order(built: tuple[Path, Path]) -> None:
+def test_home_leads_with_the_four_featured_projects_in_order(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<article class="project" id="([^"]+)">', _home(built))
-    assert ids == ["credit-risk-scorecard", "bank-filings-rag", "nyc-rideshare-congestion"]
+    assert ids == [
+        "retail-demand-forecast",
+        "credit-risk-scorecard",
+        "bank-filings-rag",
+        "nyc-rideshare-congestion",
+    ]
 
 
 def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<li id="([^"]+)">', _home(built))
     assert ids == [
         "retail-search-ranking",
-        "retail-demand-forecast",
         "ab-testing-toolkit",
         "sba-loan-losses",
         "second-look",
@@ -69,8 +73,8 @@ def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path])
 def test_home_numbers_come_from_the_fixtures(built: tuple[Path, Path]) -> None:
     html = _home(built)
     assert "0.790 for the version 2 blend" in html
-    assert "70% of the time, against 50%" in html
-    assert "exact-test p = 0.109" in html
+    assert "0.83 of 131 test questions" in " ".join(html.split())
+    assert "It missed by 0.3%." in html
     assert "kept 904,515,562 rows" in html
     assert "fell 6.7% more" in html
     assert "The interval includes zero" in html

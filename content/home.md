@@ -3,9 +3,11 @@ title: Iliya Valizadeh | Data science projects
 description: Iliya Valizadeh is a third-year data science student at York University in Toronto, seeking a Winter 2027 internship, or a Summer 2027 internship or co-op. His projects show where each number comes from.
 ---
 <!-- slot: intro -->
-York University Data Science student, Toronto, graduating April 2028. I build data
-pipelines, risk models, and retrieval tools in Python and SQL, with numbers traced to
-code. Seeking a Winter 2027 internship, or a Summer 2027 internship or co-op.
+**I publish forecasts before the real numbers come out, then score them where anyone can check.**
+
+York University Data Science (co-op) student, Toronto, graduating April 2028. I build data
+pipelines, forecasts, risk models and retrieval tools in Python and SQL.
+Seeking a Winter 2027 internship, or a Summer 2027 internship or co-op.
 
 <!-- slot: about -->
 I build data projects end to end, and I write down where each one is weak. Every
