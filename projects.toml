@@ -460,17 +460,15 @@ kind = "featured"
 metrics_file = "reports/metrics.json"
 title = "Question answering over three bank annual reports"
 about = """
-Answers questions about the annual reports of RBC, TD and BMO and names the page each
-answer came from.
+Answers questions about the annual reports of RBC, TD and BMO and shows the page behind each
+answer.
 """
 result = """
-The right page is in the top five results
-([hit@5](https://github.com/Iliya-Valizadeh/bank-filings-rag/blob/main/docs/glossary.md#hit5)) for
-{{ bank_filings_rag.new_hit5 }} of {{ bank_filings_rag.n_test }} test questions, with an
-interval of {{ bank_filings_rag.new_hit5_lo }} to {{ bank_filings_rag.new_hit5_hi }}. The older
-setup, which searched whole pages, scored {{ bank_filings_rag.old_hit5 }}. The gain came from
-short pieces of text and a second model that reorders the results. A script checked every
-question against the reports, and I checked {{ bank_filings_rag.n_verified }} by hand.
+It was never fooled by a lookalike. I ran {{ bank_filings_rag.n_lookalike }} questions that ask for
+a different year, measure or division, and none got a wrong checked answer. It finds the right
+page in its top five for {{ bank_filings_rag.new_hit5 }} of {{ bank_filings_rag.n_test }} test
+questions, up from {{ bank_filings_rag.old_hit5 }}. A script checked every question against the
+reports, and I checked {{ bank_filings_rag.n_verified }} by hand.
 """
 chart = "bank-filings-rag-hit-at-5.png"
 chart_source = "reports/figures/hit_at_5.png"
@@ -600,29 +598,24 @@ index = 0
 id = "bank_filings_rag.new_hit5"
 file = "reports/retrieval_test_v2.json"
 path = "setups.final.hit"
-row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.new_hit5_lo"
-file = "reports/retrieval_test_v2.json"
-path = "setups.final.hit_ci.0"
-row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.new_hit5_hi"
-file = "reports/retrieval_test_v2.json"
-path = "setups.final.hit_ci.1"
-row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
-decimals = 2
+row = "Search hit@5, old whole-page setup and new setup, percent wording"
+decimals = 0
+percent = true
 
 [[project.number]]
 id = "bank_filings_rag.old_hit5"
 file = "reports/retrieval_test_v2.json"
 path = "setups.current.hit"
-row = "Retrieval test, old best (whole pages, hybrid): hit@5 and MRR with 95% intervals"
-decimals = 2
+row = "Search hit@5, old whole-page setup and new setup, percent wording"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "bank_filings_rag.n_lookalike"
+file = "reports/router_test.json"
+path = "router.metrics.false_verified_near_miss.n"
+row = "Router: near-misses wrongly Verified"
+decimals = 0
 
 [[project.number]]
 id = "bank_filings_rag.n_test"

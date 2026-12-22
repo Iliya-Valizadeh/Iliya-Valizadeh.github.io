@@ -70,7 +70,7 @@ def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path
     assert sources == {
         "retail-demand-forecast": "0ed979d2b5b2e94f9f5b0dfe835806345d67a219",
         "credit-risk-scorecard": "b62a745f6872b9c3601a22f8db7e5a95ac77d316",
-        "bank-filings-rag": "ccb5875811cadb7a41bf6b85727588496ab9b78a",
+        "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
         "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
         "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
         "bank-var-backtest": "fc26069e87f12def2b1bb179f23d24c69d7dd8d1",

@@ -73,7 +73,7 @@ def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path])
 def test_home_numbers_come_from_the_fixtures(built: tuple[Path, Path]) -> None:
     html = _home(built)
     assert "0.790 for the version 2 blend" in html
-    assert "0.83 of 131 test questions" in " ".join(html.split())
+    assert "84% of 131 test questions" in " ".join(html.split())
     assert "October 2026, came within 0.3%." in " ".join(html.split())
     assert "304 of the 350 series" in " ".join(html.split())
     assert "kept 904,515,562 rows" in html
