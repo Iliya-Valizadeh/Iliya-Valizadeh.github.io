@@ -5,7 +5,7 @@ exact copy of that repo's file at the commit named here, on its `main` branch. T
 refresh a fixture, copy the file again from a newer commit and update the commit
 here; nothing else in the tests needs to change unless the file's shape changed too.
 
-- `credit-risk-scorecard` at `b62a745f6872b9c3601a22f8db7e5a95ac77d316`: `reports/metrics.json`, `reports/gender_check.json`, `reports/weighting_check.json`, `reports/v2_final.json` (as `reports_v2_final.json`) and `CLAIMS.md`
+- `credit-risk-scorecard` at `eaf3c60616838b2989b624cd7f5453a9a786694e`: `reports/metrics.json`, `reports/gender_check.json`, `reports/weighting_check.json`, `reports/v2_final.json`, `reports/full_final.json` and `CLAIMS.md`
 - `bank-filings-rag` at `0ed6c60b1ae90eec73b660c3116e2da48e80e913`: `CLAIMS.md`, `reports/metrics.json`, `reports/retrieval_test_v2.json`, `reports/question_counts.json`, `reports/router_test.json`
 - `second-look` at `09792d4eb2516ff41600fc732f569edcba776729`: `reports/metrics.json` and `CLAIMS.md`
 - `nyc-rideshare-congestion` at `d6da0151ac460ec00804722d441d2d0e098a821d`: `reports/load_summary.json`, `reports/extended.json` and `CLAIMS.md`

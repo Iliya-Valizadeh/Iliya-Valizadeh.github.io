@@ -69,7 +69,7 @@ def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path
     sources = json.loads((built_site / "sources.json").read_text(encoding="utf-8"))
     assert sources == {
         "retail-demand-forecast": "0ed979d2b5b2e94f9f5b0dfe835806345d67a219",
-        "credit-risk-scorecard": "b62a745f6872b9c3601a22f8db7e5a95ac77d316",
+        "credit-risk-scorecard": "eaf3c60616838b2989b624cd7f5453a9a786694e",
         "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
         "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
         "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",

@@ -9,6 +9,21 @@ rank into a probability a bank could use. It is built on
 Kaggle.
 
 <!-- slot: main -->
+## Where it stands now
+
+The newest version reads each person's full loan history. Its
+[ROC-AUC](https://github.com/Iliya-Valizadeh/credit-risk-scorecard/blob/main/docs/glossary.md#roc-auc),
+which says how well it ranks risky applicants above safe ones, is
+{{ credit_risk_scorecard.full_roc_auc }} on the test part. Version 2 had
+{{ credit_risk_scorecard.v2_blend_roc_auc }}. If the riskiest 20% are declined, it finds
+{{ credit_risk_scorecard.full_recall }} of the people who later had trouble paying, and
+version 2 found {{ credit_risk_scorecard.v2_recall }}.
+
+I committed my choice of model to git before I scored the test part, so the history shows I
+didn't pick it after seeing the answer. The
+[README](https://github.com/Iliya-Valizadeh/credit-risk-scorecard#result) has the limits too.
+The rest of this page is how the project started, with the application form only.
+
 ## The problem
 
 A lender needs two things from a credit model. It must rank applicants, so that the
