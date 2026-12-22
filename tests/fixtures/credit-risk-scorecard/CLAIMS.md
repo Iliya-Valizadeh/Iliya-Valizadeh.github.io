@@ -28,6 +28,12 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Five random splits, per seed (logistic ROC-AUC, LightGBM ROC-AUC, gap, isotonic ECE; seeds 42, 1, 2, 3, 4) | 0.752; 0.769; 0.016; 0.0027; 0.749; 0.766; 0.017; 0.0018; 0.746; 0.766; 0.020; 0.0033; 0.750; 0.770; 0.020; 0.0030; 0.740; 0.760; 0.020; 0.0024 | `reports/split_check.json#per_seed` | `python -m credit_risk_scorecard.split_check` |
 | LightGBM ROC-AUC over the five splits (mean, SD, min, max), the gap range and the recall range | 0.766; 0.004; 0.760; 0.770; 0.016; 0.020; 0.524; 0.541 | `reports/split_check.json#spread` | `python -m credit_risk_scorecard.split_check` |
 | Isotonic PR-AUC after calibration | 0.244 | `reports/metrics.json#calibration.isotonic.pr_auc` | `make eval` |
+| Outside-score LightGBM and logistic regression test ROC-AUC, with 95% interval for the LightGBM | 0.726; 0.719 to 0.734; 0.722 | `reports/beyond_outside_scores.json#test.arms` | `python -m credit_risk_scorecard.beyond_outside_scores` |
+| Full v2 LightGBM test ROC-AUC (rounded) | 0.789 | `reports/beyond_outside_scores.json#test.arms` | `python -m credit_risk_scorecard.beyond_outside_scores` |
+| Paired test ROC-AUC difference, full v2 LightGBM minus outside-score LightGBM, with 95% interval | 0.0628; 0.0578 to 0.0679 | `reports/beyond_outside_scores.json#test.differences` | `python -m credit_risk_scorecard.beyond_outside_scores` |
+| Test ROC-AUC without any outside score or feature built from them, with 95% interval | 0.762; 0.755 to 0.768 | `reports/beyond_outside_scores.json#test.arms` | `python -m credit_risk_scorecard.beyond_outside_scores` |
+| Paired test ROC-AUC difference, full v2 LightGBM minus the model without outside scores, with 95% interval | 0.0272; 0.0230 to 0.0308 | `reports/beyond_outside_scores.json#test.differences` | `python -m credit_risk_scorecard.beyond_outside_scores` |
+| CV ROC-AUC on the train part, one seed (outside scores alone, logistic regression, without outside scores, full model) | 0.7218; 0.7161; 0.7546; 0.7819 | `reports/beyond_outside_scores.json#cv` | `python -m credit_risk_scorecard.beyond_outside_scores` |
 | Observed default rate on test | 8.07%; 0.0807 | `reports/metrics.json#calibration.observed_default_rate_test` | `make eval` |
 | Operating point (threshold, precision, recall, flag rate) | 0.600; 22.0%; 0.2197; 53.2%; 0.5317; 19.5%; 0.1954 | `reports/metrics.json#operating_point` | `make eval` |
 | Threshold table | 0.30; 0.40; 0.50; 0.60; 0.70; 0.118; 0.897; 0.142; 0.800; 0.175; 0.685; 0.220; 0.532; 0.281; 0.341; 0.614; 0.455; 0.316; 0.196; 0.098 | `reports/metrics.json#threshold_table` | `make eval` |
@@ -86,7 +92,45 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Decision differences, v2 blend minus current, with paired 95% intervals (recall; default rate among approved; loss on approved loans) | 0.0161; 0.0072 to 0.0249; -0.0017; -0.0026 to -0.0009; -18,005,806; -30,394,115 to -5,582,735 | `reports/v2_decision.json#v2 blend minus current` | `python -m credit_risk_scorecard.final_v2` |
 | Loss implied by outcomes on approved loans, LGD 45%, current then v2 blend | 600,424,146; 582,418,340 | `reports/v2_decision.json#realised_loss_on_approved` | `python -m credit_risk_scorecard.final_v2` |
 | Calibration on the test part, isotonic fitted on train out-of-fold scores (current then v2 blend: Brier, ECE; v2 blend mean predicted PD, observed rate) | 0.0664; 0.0014; 0.0656; 0.0025; 0.0822; 0.0807 | `reports/v2_final.json#calibration_isotonic_fitted_on_train_oof` | `python -m credit_risk_scorecard.final_v2` |
-| Ranks of the version 2 weaknesses in `docs/whats_weak.md` | 23; 25; 26; 27 | `docs/whats_weak.md` | none, written by hand |
+| LC1. CV ROC-AUC of the three lean candidates (unconstrained, monotone, monotone with colsample 0.2) | 0.7800; 0.7800; 0.7807 | `reports/lean_protocol.json#selection.candidates` | `python -m credit_risk_scorecard.lean_v2 choose` |
+| LC2. Lean CV ROC-AUC, v2 blend CV ROC-AUC, mean paired fold difference (lean minus blend), tolerance for preferring a monotone model | 0.7807; 0.7832; -0.0025; 0.0005 | `reports/lean_protocol.json#cv_vs_v2_blend` | `python -m credit_risk_scorecard.lean_v2 choose` |
+| LC3. Mean [Brier score](docs/glossary.md#brier-score) on held-out folds of the out-of-fold scores, Platt then isotonic | 0.0665; 0.0665 | `reports/lean_protocol.json#calibration.mean_brier_by_calibrator` | `python -m credit_risk_scorecard.lean_v2 choose` |
+| LC4. Lean champion test ROC-AUC with 95% interval | 0.788 (0.781 to 0.795) | `reports/lean_final.json#roc_auc` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC5. v2 blend test ROC-AUC with 95% interval, as scored again in the lean run | 0.790 (0.784 to 0.796) | `reports/lean_final.json#v2_blend_roc_auc` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC6. Paired difference, lean minus blend, with 95% interval | -0.0018 (-0.0032 to -0.0004) | `reports/lean_final.json#difference_lean_minus_blend` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC7. Lean champion calibration on the test part (Brier, ECE, ECE before the Platt map, mean predicted PD, observed rate) | 0.0658; 0.0035; 0.2836; 0.0827; 0.0807 | `reports/lean_final.json#calibration` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC8. Lean champion feature count, declined applicants with reasons | 291; 12,099 | `reports/lean_final.json` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC8b. Trees in the lean champion | 962 | `reports/lean_final.json` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC9. Lean champion decision at the 20% decline rule (recall) | 0.565 | `reports/lean_final.json#decision` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC10. Score PSI train out-of-fold against test, train in-sample against test, largest CSI among the 10 top inputs | 0.0020; 0.0005; 0.0004 | `reports/lean_final.json#stability` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC11. [WoE](docs/glossary.md#woe) scorecard test ROC-AUC with interval, and LightGBM on the same application inputs | 0.743 (0.736 to 0.750); 0.769 | `reports/woe_metrics.json#roc_auc` | `python -m credit_risk_scorecard.woe_scorecard` |
+| LC12. Champion minus scorecard, paired difference with 95% interval | 0.0453 (0.0410 to 0.0498) | `reports/bank_report.json#gap_champion_minus_scorecard` | `python -m credit_risk_scorecard.bank_run` |
+| LC13. Scorecard Brier and ECE on the test part; scorecard features; scorecard declined with reasons; scorecard score PSI | 0.0688; 0.0026; 30; 12,162; 0.0001 | `reports/bank_report.json` | `python -m credit_risk_scorecard.bank_run` |
+| LC14. Scorecard scaling (points at the base odds, good to bad odds at the base, points to double the odds) | 600; 50; 20 | `reports/bank_report.json#scaling` | `python -m credit_risk_scorecard.bank_run` |
+| LC15. Scorecard bands: points from and to, applicants on the test part, default rate on the test part (bands 1 to 10) | 464 to 532; 6,119; 0.256; 532 to 544; 6,100; 0.147; 544 to 553; 6,082; 0.101; 553 to 560; 6,242; 0.086; 560 to 567; 6,193; 0.062; 567 to 574; 6,111; 0.051; 574 to 582; 6,146; 0.041; 582 to 590; 6,093; 0.030; 590 to 601; 6,180; 0.022; 601 to 665; 6,237; 0.015 | `reports/bank_report.json#score_bands` | `python -m credit_risk_scorecard.bank_run` |
+| LC16. Champion cutoff table: approval rate, recall, default rate among approved, expected loss for decline rates 5% to 40% | 5%; 10%; 15%; 20%; 25%; 30%; 35%; 40%; 0.951; 0.228; 0.0656; 1,028,517,925; 0.903; 0.366; 0.0567; 871,232,718; 0.854; 0.476; 0.0495; 743,355,812; 0.803; 0.565; 0.0437; 632,910,646; 0.754; 0.633; 0.0392; 541,773,413; 0.702; 0.698; 0.0348; 458,225,247; 0.652; 0.744; 0.0317; 388,909,545; 0.603; 0.790; 0.0281; 327,618,666 | `reports/bank_report.json#cutoff.champion` | `python -m credit_risk_scorecard.bank_run` |
+| LC17. Loss implied by outcomes on approved loans at the 20% decline rule, champion | 590,276,715 | `reports/bank_report.json#cutoff.champion` | `python -m credit_risk_scorecard.bank_run` |
+| LC18. Champion fairness at the 20% cutoff by gender and age band (applicants, approval rate, default rate, default rate among approved, adverse impact ratio) | 40,345; 0.828; 0.070; 0.039; 1.000; 21,158; 0.757; 0.102; 0.055; 0.914; 8,975; 0.655; 0.115; 0.053; 0.706; 24,664; 0.774; 0.090; 0.045; 0.834; 20,778; 0.859; 0.067; 0.042; 0.926; 7,086; 0.928; 0.048; 0.036 | `reports/bank_report.json#fairness.champion` | `python -m credit_risk_scorecard.bank_run` |
+| LC19. Scorecard adverse impact ratio for ages 20 to 29 | 0.601 | `reports/bank_report.json#fairness.scorecard` | `python -m credit_risk_scorecard.bank_run` |
+| LC20. Predicted PD of five example declined applicants, champion | 0.3822; 0.5342; 0.2979; 0.2109; 0.3116 | `reports/reason_codes_lightgbm.csv` | `python -m credit_risk_scorecard.lean_v2 score` |
+| LC21. Points lost by example applicant A, scorecard | 45.1; 33.7; 28.6 | `reports/reason_codes_scorecard.csv` | `python -m credit_risk_scorecard.bank_run` |
+| LC22. PSI thresholds (watch, act) used in the monitoring plan | 0.10; 0.25 | `src/credit_risk_scorecard/stability.py` | none, set in code |
+| LC23. Adverse impact ratio flag line | 0.8 | `src/credit_risk_scorecard/bank_report.py` | none, set in code |
+| LC24. Rule for preferring the lean model: within this much test ROC-AUC of the blend | 0.002 | `src/credit_risk_scorecard/lean_v2.py` | none, set in code |
+| LC25. Upper ages of the middle age bands | 44; 59 | `src/credit_risk_scorecard/fairness.py` | none, set in code |
+| Ranks of the version 2 weaknesses in `docs/whats_weak.md` | 23; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34 | `docs/whats_weak.md` | none, written by hand |
+| Full-history test ROC-AUC with 95% interval (scorecard, version 2, full history) | 0.743; 0.736 to 0.750; 0.790; 0.784 to 0.796; 0.802; 0.796 to 0.808 | `reports/full_final.json#arms` | `make score-full` |
+| Full history minus version 2, paired ROC-AUC difference on the test part | 0.0119; 0.0094 to 0.0144 | `reports/full_final.json#differences` | `make score-full` |
+| Full history then version 2 at the 20% decline rule: share of later trouble found, trouble among approved loans | 59.7%; 56.6%; 4.06%; 4.35% | `reports/full_final.json#decision` | `make score-full` |
+| Full history average predicted risk and real rate | 8.1%; 8.1% | `reports/full_final.json#calibration` | `make score-full` |
+| Full-history feature count | 877 | `reports/full_final.json#n_features` | `make score-full` |
+| Practice ROC-AUC of the full-history blend and the version 2 blend | 0.7972; 0.7832 | `reports/full_protocol.json#cv_vs_v2_blend` | `make score-full` |
+| Quick check against full runs: groups, times faster | 7; 31 | `reports/feature_search.json#against_full_runs` | `make feature-search` |
+| Full history, each model alone and the blend: test ROC-AUC with 95% interval (LightGBM, random splits, XGBoost, network, blend) | 0.8015; 0.7952 to 0.8071; 0.8009; 0.7947 to 0.8067; 0.8017; 0.7953 to 0.8073; 0.7945; 0.7878 to 0.8005; 0.8021; 0.7958 to 0.8077 | `reports/full_final.json#arms` | `make score-full` |
+| Full history blend weights (LightGBM, random splits, XGBoost, network) | 40%; 10%; 30%; 20% | `reports/full_protocol.json#blend` | `make score-full` |
+| Full history blend minus one LightGBM, then one LightGBM minus version 2, on the test part | 0.0005; 0.0000 to 0.0011; 0.0113 | `reports/full_final.json#differences` | `make score-full` |
+| Full history calibration on the test part (Brier, ECE) | 0.0647; 0.0038 | `reports/full_final.json#calibration` | `make score-full` |
+| Full history approval ratios at the 20% cutoff: men against women, ages 20 to 29 against the best-treated band, scorecard for the same ages | 0.907; 0.726 (73%); 0.601 | `reports/full_bank_report.json#fairness` | `make score-full` |
 
 Numbers not traced above are marked `<!-- not-a-claim -->` in place, for one of three
 reasons:
