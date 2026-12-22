@@ -11,8 +11,12 @@ co-op, in data engineering, data science or analytics.
 <!-- slot: facts -->
 ## Facts
 
-- Program: BSc Data Science, York University
+- Program: BSc Data Science (co-op), York University
+- Dean's Honour Roll, 2025 to 2026
 - Graduating: April 2028
 - Based in: Toronto, Ontario
+- Last summer: data science researcher at York. I turned a weekly Excel job into a short
+  Python script and built a Tableau dashboard the team still uses
 - Languages: Python, SQL, R, Java, JavaScript
-- Libraries and tools: pandas, NumPy, scikit-learn, Git
+- Data tools: BigQuery, Airflow, Databricks, DuckDB, Tableau, Git
+- Modeling: pandas, scikit-learn, LightGBM, TensorFlow
