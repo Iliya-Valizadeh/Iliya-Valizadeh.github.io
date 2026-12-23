@@ -28,10 +28,50 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Banks and bond, historical 500 | 51, 0.0348, 0.0006, 11, 233, 1.06 | `reports/metrics.json#backtest.books.banks_bond.models.hs500` | `make report` |
 | Banks and bond, normal 250 | 91, 17, 777, 1.27 | `reports/metrics.json#backtest.books.banks_bond.models.normal250` | `make report` |
 | Banks and bond, GARCH filtered 500 | 51, 0.0348, 0.7274, 1.06 | `reports/metrics.json#backtest.books.banks_bond.models.fhs500` | `make report` |
+| [Exception](docs/glossary.md#exception) counts the [Kupiec test](docs/glossary.md#kupiec-test) accepts | 27, 49 | `reports/metrics.json#backtest.kupiec_no_reject_range` | `make report` |
+| Kupiec ranges usually quoted, checked in a test | 255, 510, 1,000 days | `tests/test_backtest.py` | `make test` |
+| Non-overlapping blocks | 14 | `reports/metrics.json#backtest.books.banks.models.hs250.nonoverlapping_250d.blocks` | `make report` |
+| Banks, historical 250, blocks in green, amber, red, and most in a block | 8, 5, 1, 10 | `reports/metrics.json#backtest.books.banks.models.hs250.nonoverlapping_250d` | `make report` |
+| Banks, historical 500, blocks in green, amber, red, and most in a block | 9, 4, 1, 11 | `reports/metrics.json#backtest.books.banks.models.hs500.nonoverlapping_250d` | `make report` |
+| Banks, normal 250, blocks in green, amber, red, and most in a block | 8, 2, 4, 14 | `reports/metrics.json#backtest.books.banks.models.normal250.nonoverlapping_250d` | `make report` |
+| Banks, GARCH filtered 500, blocks in green, amber, red, and most in a block | 12, 2, 0, 7 | `reports/metrics.json#backtest.books.banks.models.fhs500.nonoverlapping_250d` | `make report` |
+| Simulated histories and their length | 5,000, 3,744 days | `reports/robustness.json#test_calibration` | `make robustness` |
+| Tests on a true model, independent days: Kupiec, independence and conditional coverage reject | 5.7%, 1.6%, 3.1% | `reports/robustness.json#test_calibration.scenarios.correct_independent` | `make robustness` |
+| Tests on 1.5% exceptions, independent days: same three tests reject | 80.1%, 1.8%, 69.4% | `reports/robustness.json#test_calibration.scenarios.too_many_independent` | `make robustness` |
+| Tests on the right rate with bunched exceptions: same three tests reject | 11.5%, 98.1%, 98.4% | `reports/robustness.json#test_calibration.scenarios.correct_rate_bunched` | `make robustness` |
+| Banks, historical quantile rules: exceptions and Kupiec p | 55, 0.007, 49, 0.0699, 52, 0.0239, 44, 0.2944, 64, 0.0001, 47, 0.131 | `reports/robustness.json#books.banks.historical_quantile` | `make robustness` |
+| Highest independence p across the quantile rules, both books | 0.0007 | `reports/robustness.json#books.banks.historical_quantile` | `make robustness` |
+| Banks, GARCH refit every 21, 5 and 1 days: exceptions and Kupiec p | 50, 0.0497, 48, 0.0965 | `reports/robustness.json#books.banks.garch_refit` | `make robustness` |
+| Banks and bond, GARCH refit every 21, 5 and 1 days: exceptions and Kupiec p | 51, 0.0348, 50, 0.0497, 49, 0.0699 | `reports/robustness.json#books.banks_bond.garch_refit` | `make robustness` |
+| Banks, GJR filtered: exceptions, Kupiec p and red-zone days | 56, 0.0045, 62 | `reports/robustness.json#books.banks.asymmetric_garch` | `make robustness` |
+| Banks and bond, GJR filtered: exceptions and Kupiec p | 57, 0.0029 | `reports/robustness.json#books.banks_bond.asymmetric_garch` | `make robustness` |
+| Banks, VaR change the day after the biggest gain: GARCH, then GJR | 68.2%, 15.1% | `reports/robustness.json#books.banks.var_change_day_after_biggest_gain_pct` | `make robustness` |
+| Banks and bond, VaR change the day after the biggest gain: GARCH, then GJR | 111.2%, 32.4% | `reports/robustness.json#books.banks_bond.var_change_day_after_biggest_gain_pct` | `make robustness` |
 | Daily returns used | 4,244 | `reports/metrics.json#data.return_days` | `make report` |
 | Days with the yield carried forward | 23 | `reports/metrics.json#data.days_yield_carried_forward` | `make report` |
 | Adjustment check tolerance | 5 basis points | `reports/metrics.json#data.adjustment_check_tolerance_bp` | `make report` |
 | Daily move treated as a data error | 25% | `src/bank_var/prices.py` | none (a setting) |
+| Seven assets: days scored | 4,613 | `reports/multi_asset.json#scored_days` | `make multi` |
+| Seven assets: bad days expected | 46.1 | `reports/multi_asset.json#models.fhs500.expected` | `make multi` |
+| Seven assets: count the Kupiec test accepts | 34, 59 | `reports/multi_asset.json#kupiec_no_reject_range` | `make multi` |
+| Seven assets, historical 250: bad days, most in 250 days, red-zone days, ES ratio | 78, 13, 430, 1.09, 0.0000 | `reports/multi_asset.json#models.hs250` | `make multi` |
+| Seven assets, historical 500 | 72, 0.0004, 19, 440, 1.07, 0.0000 | `reports/multi_asset.json#models.hs500` | `make multi` |
+| Seven assets, normal 250 | 104, 0.0000, 15, 697, 1.22 | `reports/multi_asset.json#models.normal250` | `make multi` |
+| Seven assets, GARCH filtered 500 | 61, 0.036, 0.2555, 8, 1.04 | `reports/multi_asset.json#models.fhs500` | `make multi` |
+| Seven assets, GARCH filtered on Yahoo's late dollar price | 56, 0.1523 | `reports/multi_asset.json#data.us_dollar_check.main_model_on_yahoo_usd` | `make multi` |
+| US dollar moves: Federal Reserve against the Bank of Canada | 0.953 | `reports/multi_asset.json#data.us_dollar_check.bank_of_canada_same_day` | `make multi` |
+| US dollar moves: Federal Reserve against Yahoo, same day and pulled back a day | 0.242, 0.747 | `reports/multi_asset.json#data.us_dollar_check` | `make multi` |
+| Loss in a repeat of the 2020 crash | 15.81% | `reports/multi_asset.json#stress.Covid crash, 2020` | `make multi` |
+| Bank stocks: share of money | 35% | `reports/multi_asset.json#weights.bank_stocks` | `make multi` |
+| Bank stocks: share of risk | 57.83% | `reports/multi_asset.json#latest.risk_share_pct.bank_stocks` | `make multi` |
+| Simulated 10-day limit: periods and expected | 411, 4.1 | `reports/multi_asset.json#simulated_10_day` | `make multi` |
+| Agent practice cases | 20 | `reports/agent_tune.json#agent.cases` | `python -m bank_var.data_agent --split tune` |
+| Agent test cases | 48 | `reports/agent_test.json#agent.cases` | `make agent` |
+| Agent: errors found, planted, false alarms | 27, 35, 1 | `reports/agent_test.json#agent` | `make agent` |
+| Agent: clean tables left alone, clean tables | 12, 13 | `reports/agent_test.json#agent` | `make agent` |
+| Fixed rules: errors found, planted, false alarms | 33, 35, 17 | `reports/agent_test.json#rules` | `make agent` |
+| Fixed rules: clean tables left alone, clean tables | 11, 13 | `reports/agent_test.json#rules` | `make agent` |
+| Agent on the practice cases: errors found and planted | 14, 15 | `reports/agent_tune.json#agent` | `python -m bank_var.data_agent --split tune` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`

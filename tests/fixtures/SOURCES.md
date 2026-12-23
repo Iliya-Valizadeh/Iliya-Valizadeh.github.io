@@ -9,10 +9,10 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 - `bank-filings-rag` at `0ed6c60b1ae90eec73b660c3116e2da48e80e913`: `CLAIMS.md`, `reports/metrics.json`, `reports/retrieval_test_v2.json`, `reports/question_counts.json`, `reports/router_test.json`
 - `second-look` at `09792d4eb2516ff41600fc732f569edcba776729`: `reports/metrics.json` and `CLAIMS.md`
 - `nyc-rideshare-congestion` at `d6da0151ac460ec00804722d441d2d0e098a821d`: `reports/load_summary.json`, `reports/extended.json` and `CLAIMS.md`
-- `bank-var-backtest` at `fc26069e87f12def2b1bb179f23d24c69d7dd8d1`: `reports/metrics.json` and `CLAIMS.md`
+- `bank-var-backtest` at `3ce1eca5889a97201bfe777f2d50388223f20c79`: `reports/multi_asset.json`, `reports/agent_test.json` and `CLAIMS.md`
 - `pillar3-pd-backtest` at `7df678482c594aae6a6b609bcf0a23f61df339bd`: `reports/backtest_summary.json` and `CLAIMS.md`
 - `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `reports/metrics.json` and `CLAIMS.md`
-- `sba-loan-losses` at `3268d40deefd56cf2dc94d6f2b50c2cb9c01ff0b` (`master`): `CLAIMS.md`
+- `sba-loan-losses` at `af5089d6664b180008d51017acee00f31b59bc48` (`master`): `CLAIMS.md`
 - `retail-demand-forecast` at `0ed979d2b5b2e94f9f5b0dfe835806345d67a219`: `live_check.json`, `results_global.json` and `CLAIMS.md`
 
 All nine are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`

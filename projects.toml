@@ -747,15 +747,15 @@ customers who had only bought women's items.
 repo = "sba-loan-losses"
 kind = "other"
 metrics = false
-title = "Small business loan losses"
+title = "Small business loan losses and expected credit loss"
 summary = """
 Which US government backed small business loans lose the most money. Short loans (up
 to 7 years) lost {{ sba_loan_losses.short_rate }} cents per dollar lent, against
 {{ sba_loan_losses.long_rate }} cents for loans over 10 years. The gap is
 {{ sba_loan_losses.gap }} cents, with a bootstrap interval of
-{{ sba_loan_losses.gap_lo }} to {{ sba_loan_losses.gap_hi }}. The same summaries are
-built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are
-checked against each other.
+{{ sba_loan_losses.gap_lo }} to {{ sba_loan_losses.gap_hi }}. The same loans feed an
+expected loss model under IFRS 9 and CECL. It ranks loans well in ten years it never saw
+but sets aside too much, and the page shows both.
 """
 
 [[project.row_number]]
@@ -941,39 +941,75 @@ decimals = 0
 [[project]]
 repo = "bank-var-backtest"
 kind = "other"
-metrics_file = "reports/metrics.json"
-title = "Bank value-at-risk backtest"
+metrics_file = "reports/multi_asset.json"
+title = "Live market risk forecast"
 summary = """
-Daily value at risk for six Canadian bank stocks, checked against the losses that
-followed. Over {{ bank_var_backtest.days_scored }} days, a one-year historical window
-broke its daily loss limit {{ bank_var_backtest.hs250_exceptions }} times where
-{{ bank_var_backtest.expected }} were expected, and a normal model
-{{ bank_var_backtest.normal250_exceptions }} times.
+Every weekday before the market opens it publishes the most a book of stocks, bonds,
+currencies and commodities should lose that day, then scores itself in public. Over
+{{ bank_var_backtest.days }} past days the limit should break about {{ bank_var_backtest.expected }} times. The best
+model broke it {{ bank_var_backtest.fhs500 }} times and a simple one {{ bank_var_backtest.normal250 }}. An AI agent
+checks the prices for errors. It found {{ bank_var_backtest.agent_found }} of {{ bank_var_backtest.planted }} planted errors with
+{{ bank_var_backtest.agent_false }} false alarm. Fixed rules found {{ bank_var_backtest.rules_found }} with {{ bank_var_backtest.rules_false }}.
 """
 
 [[project.number]]
-id = "bank_var_backtest.days_scored"
-path = "backtest.scored_days"
-row = "Days scored"
+id = "bank_var_backtest.days"
+path = "scored_days"
+row = "Seven assets: days scored"
 decimals = 0
 thousands = true
 
 [[project.number]]
 id = "bank_var_backtest.expected"
-path = "backtest.books.banks.models.hs250.expected"
-row = "Exceptions expected at 99%"
+path = "models.fhs500.expected"
+row = "Seven assets: bad days expected"
 decimals = 1
 
 [[project.number]]
-id = "bank_var_backtest.hs250_exceptions"
-path = "backtest.books.banks.models.hs250.exceptions"
-row = "Banks, historical 250"
+id = "bank_var_backtest.fhs500"
+path = "models.fhs500.exceptions"
+row = "Seven assets, GARCH filtered 500"
 decimals = 0
 
 [[project.number]]
-id = "bank_var_backtest.normal250_exceptions"
-path = "backtest.books.banks.models.normal250.exceptions"
-row = "Banks, normal 250"
+id = "bank_var_backtest.normal250"
+path = "models.normal250.exceptions"
+row = "Seven assets, normal 250"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.agent_found"
+file = "reports/agent_test.json"
+path = "agent.found"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.planted"
+file = "reports/agent_test.json"
+path = "agent.planted"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.agent_false"
+file = "reports/agent_test.json"
+path = "agent.false_alarms"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.rules_found"
+file = "reports/agent_test.json"
+path = "rules.found"
+row = "Fixed rules: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.rules_false"
+file = "reports/agent_test.json"
+path = "rules.false_alarms"
+row = "Fixed rules: errors found, planted, false alarms"
 decimals = 0
 
 [[project]]
