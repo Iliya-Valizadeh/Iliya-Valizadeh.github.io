@@ -8,8 +8,8 @@ description: Iliya Valizadeh is a third-year data science student at York Univer
 My October 2026 forecast for Canadian home improvement stores came within {{ retail_demand_forecast.live_miss_abs }}% of the
 real number. I posted it the day before Statistics Canada released the figure.
 
-York University Data Science (co-op) student, Toronto, graduating April 2028. I build data
-pipelines, forecasts, risk models and retrieval tools in Python and SQL.
+York University Data Science (co-op) student, Toronto, graduating April 2028. I build
+forecasts, market and credit risk models, data pipelines and retrieval tools in Python and SQL.
 Seeking a Winter 2027 internship, or a Summer 2027 internship or co-op.
 
 <!-- slot: about -->

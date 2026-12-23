@@ -89,6 +89,150 @@ row = "350 series, Shared model: average miss, all 24; simple rule; latest 12; s
 decimals = 2
 
 [[project]]
+repo = "bank-var-backtest"
+kind = "featured"
+metrics_file = "reports/multi_asset.json"
+title = "Live market risk forecast, scored in public"
+about = """
+Forecasts Value at Risk (VaR), the loss a trading book should pass on only one day in a
+hundred. One book holds stocks, bonds, currencies and commodities. A second one holds a sold
+option, a swap and a currency forward.
+"""
+result = """
+Every weekday before the market opens it publishes the day's limit, then scores itself in
+public. The live record started in December 2026, so the evidence so far is the past test.
+
+The usual shortcut, called delta, looks only at small price moves, and a sold option hides from it. Over
+{{ bank_var_backtest.options_days }} days it broke its limit {{ bank_var_backtest.options_delta }} times when
+{{ bank_var_backtest.options_expected }} were expected. Pricing every position again in each scenario brought that to
+{{ bank_var_backtest.options_full }}, though those days still came in groups.
+
+An AI agent checks the prices for errors. It found {{ bank_var_backtest.agent_found }} of
+{{ bank_var_backtest.planted }} planted errors with {{ bank_var_backtest.agent_false }} false alarm. Fixed rules found
+{{ bank_var_backtest.rules_found }} with {{ bank_var_backtest.rules_false }}.
+"""
+chart = "bank-var-backtest-options-book.png"
+chart_source = "reports/figures/options_book.png"
+chart_alt = "Daily result of the options and swaps book from 2008 to 2026 with two daily loss limits. The limit from the small move shortcut stays almost flat, and red dots mark the many days that broke it. The full pricing limit drops sharply in 2008, 2018 and 2020."
+chart_caption = """
+On the worst day, in March 2020, the book lost C${{ bank_var_backtest.worst_loss_abs }}. The shortcut had set the
+limit at C${{ bank_var_backtest.worst_delta }}. Full pricing had set it at C${{ bank_var_backtest.worst_full }}.
+"""
+
+[[project.number]]
+id = "bank_var_backtest.options_days"
+file = "reports/options_book.json"
+path = "scored_days"
+row = "Options book: days scored"
+decimals = 0
+thousands = true
+
+[[project.number]]
+id = "bank_var_backtest.options_expected"
+file = "reports/options_book.json"
+path = "models.full.expected"
+row = "Options book: bad days expected"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.options_delta"
+file = "reports/options_book.json"
+path = "models.delta.exceptions"
+row = "Options book, [delta](docs/glossary.md#delta) only: bad days, Kupiec p, bunching p, most in 250 days, red-zone days"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.options_full"
+file = "reports/options_book.json"
+path = "models.full_scaled.exceptions"
+row = "Options book, full pricing scaled"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.worst_loss_abs"
+file = "reports/options_book.json"
+path = "worst_day.result"
+row = "Options book, loss on the worst day, 2020-03-16, in Canadian dollars"
+decimals = 0
+thousands = true
+
+[[project.number]]
+id = "bank_var_backtest.worst_delta"
+file = "reports/options_book.json"
+path = "worst_day.var.delta"
+row = "Options book, limits on the worst day: delta, scaled"
+decimals = 0
+thousands = true
+
+[[project.number]]
+id = "bank_var_backtest.worst_full"
+file = "reports/options_book.json"
+path = "worst_day.var.full_scaled"
+row = "Options book, limits on the worst day: delta, scaled"
+decimals = 0
+thousands = true
+
+[[project.number]]
+id = "bank_var_backtest.days"
+path = "scored_days"
+row = "Seven assets: days scored"
+decimals = 0
+thousands = true
+
+[[project.number]]
+id = "bank_var_backtest.expected"
+path = "models.fhs500.expected"
+row = "Seven assets: bad days expected"
+decimals = 1
+
+[[project.number]]
+id = "bank_var_backtest.fhs500"
+path = "models.fhs500.exceptions"
+row = "Seven assets, GARCH filtered 500"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.normal250"
+path = "models.normal250.exceptions"
+row = "Seven assets, normal 250"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.agent_found"
+file = "reports/agent_test.json"
+path = "agent.found"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.planted"
+file = "reports/agent_test.json"
+path = "agent.planted"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.agent_false"
+file = "reports/agent_test.json"
+path = "agent.false_alarms"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.rules_found"
+file = "reports/agent_test.json"
+path = "rules.found"
+row = "Fixed rules: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.rules_false"
+file = "reports/agent_test.json"
+path = "rules.false_alarms"
+row = "Fixed rules: errors found, planted, false alarms"
+decimals = 0
+
+[[project]]
 repo = "credit-risk-scorecard"
 kind = "featured"
 metrics_file = "reports/metrics.json"
@@ -939,80 +1083,6 @@ row = "Lighthouse scores on the live page, mobile setting, first screen only: pe
 decimals = 0
 
 [[project]]
-repo = "bank-var-backtest"
-kind = "other"
-metrics_file = "reports/multi_asset.json"
-title = "Live market risk forecast"
-summary = """
-Every weekday before the market opens it publishes the most a book of stocks, bonds,
-currencies and commodities should lose that day, then scores itself in public. Over
-{{ bank_var_backtest.days }} past days the limit should break about {{ bank_var_backtest.expected }} times. The best
-model broke it {{ bank_var_backtest.fhs500 }} times and a simple one {{ bank_var_backtest.normal250 }}. An AI agent
-checks the prices for errors. It found {{ bank_var_backtest.agent_found }} of {{ bank_var_backtest.planted }} planted errors with
-{{ bank_var_backtest.agent_false }} false alarm. Fixed rules found {{ bank_var_backtest.rules_found }} with {{ bank_var_backtest.rules_false }}.
-"""
-
-[[project.number]]
-id = "bank_var_backtest.days"
-path = "scored_days"
-row = "Seven assets: days scored"
-decimals = 0
-thousands = true
-
-[[project.number]]
-id = "bank_var_backtest.expected"
-path = "models.fhs500.expected"
-row = "Seven assets: bad days expected"
-decimals = 1
-
-[[project.number]]
-id = "bank_var_backtest.fhs500"
-path = "models.fhs500.exceptions"
-row = "Seven assets, GARCH filtered 500"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.normal250"
-path = "models.normal250.exceptions"
-row = "Seven assets, normal 250"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.agent_found"
-file = "reports/agent_test.json"
-path = "agent.found"
-row = "Agent: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.planted"
-file = "reports/agent_test.json"
-path = "agent.planted"
-row = "Agent: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.agent_false"
-file = "reports/agent_test.json"
-path = "agent.false_alarms"
-row = "Agent: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.rules_found"
-file = "reports/agent_test.json"
-path = "rules.found"
-row = "Fixed rules: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.rules_false"
-file = "reports/agent_test.json"
-path = "rules.false_alarms"
-row = "Fixed rules: errors found, planted, false alarms"
-decimals = 0
-
-[[project]]
 repo = "pillar3-pd-backtest"
 kind = "other"
 metrics_file = "reports/backtest_summary.json"
@@ -1024,8 +1094,23 @@ group against the defaults they later reported, from public Pillar 3 tables. Of
 came out amber or red. That does not show a wrong PD: if defaults share one bad year of
 the size Basel's retail rules assume, {{ pillar3_pd_backtest.expected_shared }} would be
 expected even if every PD were right, and {{ pillar3_pd_backtest.fewer }} of
-{{ pillar3_pd_backtest.portfolios }} portfolios had fewer defaults than predicted.
+{{ pillar3_pd_backtest.portfolios }} portfolios had fewer defaults than predicted. For loans to companies,
+banks and governments, {{ pillar3_pd_backtest.business_green }} of {{ pillar3_pd_backtest.business_bands }} bands are green.
 """
+
+[[project.number]]
+id = "pillar3_pd_backtest.business_green"
+file = "reports/wholesale_summary.json"
+path = "2025.all.green"
+row = "Green business bands, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.business_bands"
+file = "reports/wholesale_summary.json"
+path = "2025.all.bands_tested"
+row = "Business PD bands tested, fiscal 2025"
+decimals = 0
 
 [[project.number]]
 id = "pillar3_pd_backtest.bands"
