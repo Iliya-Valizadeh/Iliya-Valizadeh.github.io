@@ -73,10 +73,10 @@ def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path
         "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
         "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
         "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
-        "bank-var-backtest": "fc26069e87f12def2b1bb179f23d24c69d7dd8d1",
+        "bank-var-backtest": "3ce1eca5889a97201bfe777f2d50388223f20c79",
         "pillar3-pd-backtest": "7df678482c594aae6a6b609bcf0a23f61df339bd",
         "loan-vintage-monitor": "c361773f8112b3b1547e12c74adeb8c2bc8bb3e0",
-        "sba-loan-losses": "3268d40deefd56cf2dc94d6f2b50c2cb9c01ff0b",
+        "sba-loan-losses": "af5089d6664b180008d51017acee00f31b59bc48",
     }
 
 
