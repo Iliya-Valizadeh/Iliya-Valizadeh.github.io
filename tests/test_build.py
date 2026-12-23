@@ -58,7 +58,11 @@ def test_verification_file_is_copied_byte_for_byte(built_site: Path) -> None:
 
 def test_static_is_copied(built_site: Path) -> None:
     assert (built_site / "static" / "style.css").is_file()
-    for chart in ("bank-filings-rag-hit-at-5.png", "credit-risk-scorecard-calibration.png"):
+    for chart in (
+        "bank-filings-rag-hit-at-5.png",
+        "bank-var-backtest-options-book.png",
+        "credit-risk-scorecard-calibration.png",
+    ):
         assert (built_site / "static" / "charts" / chart).is_file()
     built_css = (built_site / "static" / "style.css").read_text(encoding="utf-8")
     source_css = (ROOT / "static" / "style.css").read_text(encoding="utf-8")
@@ -73,8 +77,8 @@ def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path
         "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
         "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
         "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
-        "bank-var-backtest": "3ce1eca5889a97201bfe777f2d50388223f20c79",
-        "pillar3-pd-backtest": "7df678482c594aae6a6b609bcf0a23f61df339bd",
+        "bank-var-backtest": "7598bf1fa067aa9992bf8eea69c95004246a93f1",
+        "pillar3-pd-backtest": "46884be0dbb3d61700f89510f717cfbf1dde3719",
         "loan-vintage-monitor": "c361773f8112b3b1547e12c74adeb8c2bc8bb3e0",
         "sba-loan-losses": "af5089d6664b180008d51017acee00f31b59bc48",
     }

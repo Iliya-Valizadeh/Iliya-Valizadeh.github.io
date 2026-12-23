@@ -523,7 +523,7 @@ def featured_entry(
     if about:
         parts.append(f"<p>{inline_html(about)}</p>")
         md.append(about)
-    parts.append(f"<p>{inline_html(result)}</p>")
+    parts += [f"<p>{inline_html(part)}</p>" for part in result.split("\n\n")]
     md.append(result)
     if project.chart:
         caption = fill_text(project.chart_caption.strip(), numbers, flags, where)

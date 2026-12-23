@@ -45,10 +45,11 @@ def _numbers() -> build_module.Numbers:
 # ------------------------------------------------------------------ the Home page
 
 
-def test_home_leads_with_the_four_featured_projects_in_order(built: tuple[Path, Path]) -> None:
+def test_home_leads_with_the_five_featured_projects_in_order(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<article class="project" id="([^"]+)">', _home(built))
     assert ids == [
         "retail-demand-forecast",
+        "bank-var-backtest",
         "credit-risk-scorecard",
         "bank-filings-rag",
         "nyc-rideshare-congestion",
@@ -62,7 +63,6 @@ def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path])
         "ab-testing-toolkit",
         "sba-loan-losses",
         "second-look",
-        "bank-var-backtest",
         "pillar3-pd-backtest",
         "loan-vintage-monitor",
         "household-credit-stress",
@@ -70,11 +70,19 @@ def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path])
     ]
 
 
+def test_home_keeps_the_paragraphs_of_a_result(built: tuple[Path, Path]) -> None:
+    html = _home(built)
+    assert "<p>An AI agent checks the prices for errors." in html
+    assert "<p>In past data, one shared model" in html
+
+
 def test_home_numbers_come_from_the_fixtures(built: tuple[Path, Path]) -> None:
     html = _home(built)
     assert "on the test part to 0.802. Version 2 had 0.790" in " ".join(html.split())
     assert "84% of 131 test questions" in " ".join(html.split())
     assert "October 2026, came within 0.3%." in " ".join(html.split())
+    assert "broke its limit 167 times when 46 were expected" in " ".join(html.split())
+    assert "the book lost C$548,774" in " ".join(html.split())
     assert "304 of the 350 series" in " ".join(html.split())
     assert "kept 904,515,562 rows" in html
     assert "fell 6.7% more" in html
@@ -86,6 +94,9 @@ def test_home_charts_link_their_source_files(built: tuple[Path, Path]) -> None:
     html = _home(built)
     charts = {
         "bank-filings-rag-hit-at-5.png": "bank-filings-rag/blob/main/reports/figures/hit_at_5.png",
+        "bank-var-backtest-options-book.png": (
+            "bank-var-backtest/blob/main/reports/figures/options_book.png"
+        ),
         "credit-risk-scorecard-calibration.png": (
             "credit-risk-scorecard/blob/main/reports/figures/calibration.png"
         ),
@@ -93,7 +104,7 @@ def test_home_charts_link_their_source_files(built: tuple[Path, Path]) -> None:
     for chart, source in charts.items():
         assert f'<img src="static/charts/{chart}" alt="' in html
         assert f'href="https://github.com/Iliya-Valizadeh/{source}"' in html
-    assert len(re.findall(r'<img [^>]*alt="[^"]{40,}"', html)) == 2
+    assert len(re.findall(r'<img [^>]*alt="[^"]{40,}"', html)) == 3
 
 
 def test_home_links_the_live_tool_and_the_resume(built: tuple[Path, Path]) -> None:
