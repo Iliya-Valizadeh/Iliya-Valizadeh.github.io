@@ -95,8 +95,9 @@ metrics_file = "reports/multi_asset.json"
 title = "Live market risk forecast, scored in public"
 about = """
 Forecasts Value at Risk (VaR), the loss a trading book should pass on only one day in a
-hundred. One book holds stocks, bonds, currencies and commodities. A second one holds a sold
-option, a swap and a currency forward.
+hundred. One book holds stocks, bonds, currencies and commodities. A second one is a small
+trading desk with a sold option, a swap, a currency forward, a company bond and protection
+against its default.
 """
 result = """
 Every weekday before the market opens it publishes the day's limit, then scores itself in
@@ -106,6 +107,10 @@ A delta only model looks at small price moves, and a sold option hides from it. 
 {{ bank_var_backtest.options_days }} days it broke its limit {{ bank_var_backtest.options_delta }} times when
 {{ bank_var_backtest.options_expected }} were expected. Full revaluation, which prices every position again, brought that to
 {{ bank_var_backtest.options_full }}. It passes the Kupiec test but not Christoffersen's, because those days still came in groups.
+
+A bank also has to hold capital for its desk. Under the rules of OSFI, Canada's bank regulator, this
+one needs C${{ bank_var_backtest.desk_capital }}. The market shock the Federal Reserve wrote for its 2026 stress
+test would cost it C${{ bank_var_backtest.desk_shock_abs }}. A program in R recomputes the capital on every push.
 
 An AI agent checks the prices for errors. It found {{ bank_var_backtest.agent_found }} of
 {{ bank_var_backtest.planted }} planted errors with {{ bank_var_backtest.agent_false }} false alarm. Fixed rules found
@@ -118,6 +123,22 @@ chart_caption = """
 On the worst day, in March 2020, the book lost C${{ bank_var_backtest.worst_loss_abs }}. The delta model had set the
 limit at C${{ bank_var_backtest.worst_delta }}. Full revaluation had set it at C${{ bank_var_backtest.worst_full }}.
 """
+
+[[project.number]]
+id = "bank_var_backtest.desk_capital"
+file = "reports/desk.json"
+path = "last_evening.capital.total"
+row = "Desk: capital, in Canadian dollars"
+decimals = 0
+thousands = true
+
+[[project.number]]
+id = "bank_var_backtest.desk_shock_abs"
+file = "reports/desk.json"
+path = "last_evening.fed_shock.result"
+row = "Desk: loss in the Fed's 2026 shock, in Canadian dollars"
+decimals = 0
+thousands = true
 
 [[project.number]]
 id = "bank_var_backtest.options_days"
@@ -899,8 +920,20 @@ to 7 years) lost {{ sba_loan_losses.short_rate }} cents per dollar lent, against
 {{ sba_loan_losses.gap }} cents, with a bootstrap interval of
 {{ sba_loan_losses.gap_lo }} to {{ sba_loan_losses.gap_hi }}. The same loans feed an
 expected loss model under IFRS 9 and CECL. It ranks loans well in ten years it never saw
-but sets aside too much, and the page shows both.
+but sets aside too much, and the page shows both. On the severe recession from the Federal
+Reserve's 2026 stress test, losses on the open loans go from ${{ sba_loan_losses.fed_base }} billion to
+${{ sba_loan_losses.fed_severe }} billion.
 """
+
+[[project.row_number]]
+id = "sba_loan_losses.fed_base"
+row = "Their nine-quarter loss, baseline / severe"
+index = 0
+
+[[project.row_number]]
+id = "sba_loan_losses.fed_severe"
+row = "Their nine-quarter loss, baseline / severe"
+index = 1
 
 [[project.row_number]]
 id = "sba_loan_losses.short_rate"
