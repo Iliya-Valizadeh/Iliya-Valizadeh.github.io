@@ -102,10 +102,10 @@ result = """
 Every weekday before the market opens it publishes the day's limit, then scores itself in
 public. The live record started in December 2026, so the evidence so far is the past test.
 
-The usual shortcut, called delta, looks only at small price moves, and a sold option hides from it. Over
+A delta only model looks at small price moves, and a sold option hides from it. Over
 {{ bank_var_backtest.options_days }} days it broke its limit {{ bank_var_backtest.options_delta }} times when
-{{ bank_var_backtest.options_expected }} were expected. Pricing every position again in each scenario brought that to
-{{ bank_var_backtest.options_full }}, though those days still came in groups.
+{{ bank_var_backtest.options_expected }} were expected. Full revaluation, which prices every position again, brought that to
+{{ bank_var_backtest.options_full }}. It passes the Kupiec test but not Christoffersen's, because those days still came in groups.
 
 An AI agent checks the prices for errors. It found {{ bank_var_backtest.agent_found }} of
 {{ bank_var_backtest.planted }} planted errors with {{ bank_var_backtest.agent_false }} false alarm. Fixed rules found
@@ -115,8 +115,8 @@ chart = "bank-var-backtest-options-book.png"
 chart_source = "reports/figures/options_book.png"
 chart_alt = "Daily result of the options and swaps book from 2008 to 2026 with two daily loss limits. The limit from the small move shortcut stays almost flat, and red dots mark the many days that broke it. The full pricing limit drops sharply in 2008, 2018 and 2020."
 chart_caption = """
-On the worst day, in March 2020, the book lost C${{ bank_var_backtest.worst_loss_abs }}. The shortcut had set the
-limit at C${{ bank_var_backtest.worst_delta }}. Full pricing had set it at C${{ bank_var_backtest.worst_full }}.
+On the worst day, in March 2020, the book lost C${{ bank_var_backtest.worst_loss_abs }}. The delta model had set the
+limit at C${{ bank_var_backtest.worst_delta }}. Full revaluation had set it at C${{ bank_var_backtest.worst_full }}.
 """
 
 [[project.number]]
