@@ -103,6 +103,11 @@ result = """
 Every weekday before the market opens it publishes the day's limit, then scores itself in
 public. The live record started in December 2026, so the evidence so far is the past test.
 
+I also asked if one model taught by stocks, currencies, bonds and oil together can do better
+than GARCH, the usual model, fitted to each market. The test plan was public before I ran it,
+and it ran once, on 2010 to 2026. The loss was {{ bank_var_backtest.study_loss_abs }}% lower.
+Most of the gain came in rough years.
+
 A delta only model looks at small price moves, and a sold option hides from it. Over
 {{ bank_var_backtest.options_days }} days it broke its limit {{ bank_var_backtest.options_delta }} times when
 {{ bank_var_backtest.options_expected }} were expected. Full revaluation, which prices every position again, brought that to
@@ -123,6 +128,13 @@ chart_caption = """
 On the worst day, in March 2020, the book lost C${{ bank_var_backtest.worst_loss_abs }}. The delta model had set the
 limit at C${{ bank_var_backtest.worst_delta }}. Full revaluation had set it at C${{ bank_var_backtest.worst_full }}.
 """
+
+[[project.number]]
+id = "bank_var_backtest.study_loss_abs"
+file = "reports/study/summary.json"
+path = "tests.garch1000.loss_change_percent"
+row = "Study, test: challenger's loss against GARCH, ends of the 95% interval"
+decimals = 1
 
 [[project.number]]
 id = "bank_var_backtest.desk_capital"
