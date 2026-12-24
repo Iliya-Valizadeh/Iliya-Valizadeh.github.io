@@ -81,6 +81,9 @@ def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path
         "pillar3-pd-backtest": "46884be0dbb3d61700f89510f717cfbf1dde3719",
         "loan-vintage-monitor": "c361773f8112b3b1547e12c74adeb8c2bc8bb3e0",
         "sba-loan-losses": "2534103ed7caf2511a18573e8fced11213631b48",
+        "retail-search-ranking": "0ebe335afed491e03fca97f831b4a4579ab9eaf8",
+        "promo-uplift": "ef5b802ed77686da6343c2d7ae010ebd27814ab0",
+        "customer-value": "a4ba6bbb42e71d1440e6073afd0c3680b32c32aa",
     }
 
 

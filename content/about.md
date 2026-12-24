@@ -19,4 +19,4 @@ co-op, in data engineering, data science or analytics.
   Python script and built a Tableau dashboard the team still uses
 - Languages: Python, SQL, R, Java, JavaScript
 - Data tools: BigQuery, Airflow, Databricks, DuckDB, Tableau, Git
-- Modeling: pandas, scikit-learn, LightGBM, TensorFlow
+- Modeling: pandas, scikit-learn, LightGBM, XGBoost, TensorFlow
