@@ -45,12 +45,13 @@ def _numbers() -> build_module.Numbers:
 # ------------------------------------------------------------------ the Home page
 
 
-def test_home_leads_with_the_five_featured_projects_in_order(built: tuple[Path, Path]) -> None:
+def test_home_leads_with_the_six_featured_projects_in_order(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<article class="project" id="([^"]+)">', _home(built))
     assert ids == [
         "retail-demand-forecast",
         "bank-var-backtest",
         "credit-risk-scorecard",
+        "retail-search-ranking",
         "bank-filings-rag",
         "nyc-rideshare-congestion",
     ]
@@ -59,7 +60,8 @@ def test_home_leads_with_the_five_featured_projects_in_order(built: tuple[Path, 
 def test_home_lists_the_other_projects_and_no_standard(built: tuple[Path, Path]) -> None:
     ids = re.findall(r'<li id="([^"]+)">', _home(built))
     assert ids == [
-        "retail-search-ranking",
+        "promo-uplift",
+        "customer-value",
         "ab-testing-toolkit",
         "sba-loan-losses",
         "second-look",
@@ -87,6 +89,9 @@ def test_home_numbers_come_from_the_fixtures(built: tuple[Path, Path]) -> None:
     assert "kept 904,515,562 rows" in html
     assert "fell 6.7% more" in html
     assert "The interval includes zero" in html
+    assert "it scored 12% better than keyword match" in " ".join(html.split())
+    assert "right 30% of people brought 96% of the extra visits" in " ".join(html.split())
+    assert "20% of customers who made 76% of an online" in " ".join(html.split())
     assert "I'm in York's co-op program" not in html
 
 
@@ -100,16 +105,20 @@ def test_home_charts_link_their_source_files(built: tuple[Path, Path]) -> None:
         "credit-risk-scorecard-calibration.png": (
             "credit-risk-scorecard/blob/main/reports/figures/calibration.png"
         ),
+        "retail-search-ranking-drill.png": (
+            "retail-search-ranking/blob/main/docs/images/drill_without_battery.png"
+        ),
     }
     for chart, source in charts.items():
         assert f'<img src="static/charts/{chart}" alt="' in html
         assert f'href="https://github.com/Iliya-Valizadeh/{source}"' in html
-    assert len(re.findall(r'<img [^>]*alt="[^"]{40,}"', html)) == 3
+    assert len(re.findall(r'<img [^>]*alt="[^"]{40,}"', html)) == 4
 
 
 def test_home_links_the_live_tool_and_the_resume(built: tuple[Path, Path]) -> None:
     html = _home(built)
     assert 'href="https://iliya-valizadeh.github.io/second-look/"' in html
+    assert 'href="https://iliya-valizadeh.github.io/retail-search-ranking/?q=drill' in html
     assert '<a href="static/resume.pdf">Resume (PDF)</a>' in html
 
 

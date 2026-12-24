@@ -655,6 +655,45 @@ decimals = 1
 percent = true
 
 [[project]]
+repo = "retail-search-ranking"
+kind = "featured"
+metrics_file = "reports/headline.json"
+title = "Product search you can try in your browser"
+about = """
+A small transformer I trained on real shopping searches. It puts the products a shopper means
+on top, and it's small enough to run inside a web page.
+"""
+result = """
+[Try it here](https://iliya-valizadeh.github.io/retail-search-ranking/?q=drill%20without%20battery). Type "drill
+without battery" and keyword match gives you a chainsaw, because the chainsaw's name says
+"without battery". My model puts drills on top.
+
+On {{ search.queries }} searches it had never seen, it scored {{ search.better }} better than
+keyword match. The test ran once, after every choice was fixed. The searches are Amazon's, from
+2022.
+"""
+chart = "retail-search-ranking-drill.png"
+chart_source = "docs/images/drill_without_battery.png"
+chart_alt = "Two result lists for the search drill without battery. My model puts drills sold without a battery on top. Keyword match puts a chainsaw and a leaf blower on top."
+chart_caption = """
+The same search in both, with my model on one side and keyword match on the other.
+"""
+
+[[project.number]]
+id = "search.better"
+path = "better_than_keywords"
+row = "Score against keyword match, shown on my other pages"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "search.queries"
+path = "closed_test_searches"
+row = "Closed test searches, shown on my other pages"
+decimals = 0
+thousands = true
+
+[[project]]
 repo = "bank-filings-rag"
 kind = "featured"
 metrics_file = "reports/metrics.json"
@@ -899,15 +938,68 @@ decimals = 1
 percent = true
 
 [[project]]
-repo = "retail-search-ranking"
+repo = "promo-uplift"
 kind = "other"
-metrics = false
-title = "Product search ranking"
+metrics_file = "reports/headline.json"
+title = "Who should get the ad"
 summary = """
-Ranks products for real shopping queries with keyword match, sentence embeddings and
-a LightGBM ranker. I sorted the worst failures by hand, fixed the biggest group (queries
-like "laptop not chromebook") and checked the fix on fresh queries before claiming it.
+Real ad tests on {{ promo.millions }} million people. Aiming the ads at the right {{ promo.people }} of
+people brought {{ promo.visits }} of the extra visits. At that budget, picking the likely
+visitors works about as well as the harder XGBoost method, and the page shows both.
 """
+
+[[project.number]]
+id = "promo.people"
+path = "share_of_people"
+row = "Share of people the ads are aimed at"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "promo.visits"
+path = "share_of_extra_visits"
+row = "Share of the extra visits they bring"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "promo.millions"
+path = "million_people_in_data"
+row = "People in the data, in millions"
+decimals = 0
+
+[[project]]
+repo = "customer-value"
+kind = "other"
+metrics_file = "reports/headline.json"
+title = "Which customers matter most"
+summary = """
+One line of SQL found the {{ customer.people }} of customers who made {{ customer.sales }} of an online
+store's next six months of sales to existing customers. A model did no better, so my advice is
+the simple list. The file also counts nine days twice, which makes December 2010 look
+{{ customer.december }} bigger than it was.
+"""
+
+[[project.number]]
+id = "customer.people"
+path = "share_of_customers"
+row = "Share of customers looked after"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "customer.sales"
+path = "share_of_sales"
+row = "Share of the next six months' sales they made"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "customer.december"
+path = "december_too_big"
+row = "How much bigger December 2010 looks with the doubled days"
+decimals = 0
+percent = true
 
 [[project]]
 repo = "ab-testing-toolkit"

@@ -14,6 +14,9 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 - `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `reports/metrics.json` and `CLAIMS.md`
 - `sba-loan-losses` at `2534103ed7caf2511a18573e8fced11213631b48` (`master`): `CLAIMS.md`
 - `retail-demand-forecast` at `0ed979d2b5b2e94f9f5b0dfe835806345d67a219`: `live_check.json`, `results_global.json` and `CLAIMS.md`
+- `promo-uplift` at `ef5b802ed77686da6343c2d7ae010ebd27814ab0`: `reports/headline.json` and `CLAIMS.md`
+- `customer-value` at `a4ba6bbb42e71d1440e6073afd0c3680b32c32aa`: `reports/headline.json` and `CLAIMS.md`
+- `retail-search-ranking` at `0ebe335afed491e03fca97f831b4a4579ab9eaf8`: `reports/headline.json` and `CLAIMS.md`
 
-All nine are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
+All twelve are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
 and `.github` have no fixture, because the site reads no numbers from them.
