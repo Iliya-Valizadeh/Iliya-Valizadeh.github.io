@@ -17,6 +17,15 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 - `promo-uplift` at `ef5b802ed77686da6343c2d7ae010ebd27814ab0`: `reports/headline.json` and `CLAIMS.md`
 - `customer-value` at `a4ba6bbb42e71d1440e6073afd0c3680b32c32aa`: `reports/headline.json` and `CLAIMS.md`
 - `retail-search-ranking` at `0ebe335afed491e03fca97f831b4a4579ab9eaf8`: `reports/headline.json` and `CLAIMS.md`
+- `household-credit-stress` at `06635bc8c5bec1d7ddd4996369fd11fef620f69a`: `ledger/forecasts.csv`, `ledger/outcomes.csv` and `reports/ledger_score.json`
 
-All twelve are used by `projects.toml`. `household-credit-stress`, `ds-project-standard`
-and `.github` have no fixture, because the site reads no numbers from them.
+The Forecasts page (ADR 0016) also reads these files. They were copied on December 24, 2026
+from newer commits than the lines above:
+
+- bank-var-backtest `reports/live/score.json` and `reports/live/forecasts.csv` at `c38c4a14728c`
+- retail-demand-forecast `published_forecasts.json` and `live_scores.json` at `0df952bac97b`
+- sba-loan-losses `reports/public_forecasts/forecast_2026_Q4.json` at `eea21007f3b4`
+
+`projects.toml` uses every project above except `household-credit-stress`, which only the
+Forecasts page reads. `ds-project-standard` and `.github` have no fixture, because the site
+reads no numbers from them.
