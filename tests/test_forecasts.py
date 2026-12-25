@@ -57,7 +57,7 @@ def test_the_page_says_when_a_simple_method_did_better(
     page: tuple[str, dict[str, str], list[str]],
 ) -> None:
     text, commits, _ = page
-    assert "a little less than mine" in text
+    assert "which is better than mine" in text
     assert "too few to call it a track record" in text
     assert set(commits) == {
         "retail-demand-forecast",

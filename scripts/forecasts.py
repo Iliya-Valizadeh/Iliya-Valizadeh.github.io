@@ -137,6 +137,8 @@ def forecasts_page(fetcher: Fetcher) -> tuple[str, dict[str, str], list[str]]:
         text(ARREARS, "ledger/forecasts.csv"), text(ARREARS, "ledger/outcomes.csv"), shown
     )
     miss = {name: shown.num(value, 2) for name, value in arrears["mae_bp"].items()}
+    gap = arrears["mae_bp"]["arx"] - arrears["mae_bp"]["ar1"]
+    verdict = "which is better than mine" if gap > 0 else "so mine is ahead for now"
     parts = [
         "I post each number before the official one comes out. Then the real number goes "
         "next to it, good or bad. I never change a forecast after it is posted, and the "
@@ -166,7 +168,7 @@ def forecasts_page(fetcher: Fetcher) -> tuple[str, dict[str, str], list[str]]:
         "This counts mortgages three months or more behind, out of every ten thousand. Across "
         f"all {shown.num(arrears['scored_rows'])} regional forecasts checked, my average miss "
         f"is {miss['arx']}. Repeating last month misses by {miss['persistence']}. A very "
-        f"simple trend model misses by {miss['ar1']}, a little less than mine. "
+        f"simple trend model misses by {miss['ar1']}, {verdict}. "
         + link("See the project", ARREARS),
         "## The most a market portfolio should lose in a day",
         "Every weekday evening I post a loss limit for the next trading day. It should be "
