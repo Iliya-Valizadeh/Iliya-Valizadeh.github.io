@@ -33,6 +33,7 @@ from _markdown import iter_markdown_files  # noqa: E402
 from claims_check import prose_numbers  # noqa: E402
 
 from build import BuildError, SiteProject, fetch_numbers, load_site_projects  # noqa: E402
+from scripts.forecasts import forecasts_page  # noqa: E402
 from scripts.shared.render_readme import (  # noqa: E402
     Fetcher,
     NumberConfig,
@@ -59,6 +60,9 @@ def allowed_values(
         site = load_site_projects(CONFIG_PATH)
     allowed: set[Decimal] = set()
     for formatted in fetch_numbers(config, site, fetcher).values.values():
+        allowed |= _forms(formatted)
+    # The Forecasts page is read straight from the forecast files (ADR 0016).
+    for formatted in forecasts_page(fetcher)[2]:
         allowed |= _forms(formatted)
     return allowed
 

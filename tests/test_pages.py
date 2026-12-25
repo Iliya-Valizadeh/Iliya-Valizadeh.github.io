@@ -148,6 +148,7 @@ def test_markdown_record_holds_every_page(built: tuple[Path, Path]) -> None:
         "drafts/notes/removing-gender-from-a-credit-model.md",
         "drafts/notes/the-fix-that-broke-my-probabilities.md",
         "for-everyone/second-look.md",
+        "forecasts.md",
         "index.md",
         "notes/index.md",
         "projects/bank-filings-rag.md",

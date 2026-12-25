@@ -84,6 +84,7 @@ def test_sources_json_records_a_commit_per_metrics_bearing_repo(built_site: Path
         "retail-search-ranking": "0ebe335afed491e03fca97f831b4a4579ab9eaf8",
         "promo-uplift": "ef5b802ed77686da6343c2d7ae010ebd27814ab0",
         "customer-value": "a4ba6bbb42e71d1440e6073afd0c3680b32c32aa",
+        "household-credit-stress": "06635bc8c5bec1d7ddd4996369fd11fef620f69a",
     }
 
 

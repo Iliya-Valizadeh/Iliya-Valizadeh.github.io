@@ -30,6 +30,9 @@ docs/decisions/0007-home-and-about-pages.md and docs/decisions/0008-project-page
   `_site/`: its Markdown goes to `_build/md/drafts/` for the checks, and its page to
   `_build/preview/` for reading. After the build, the marker anywhere in `_site/`
   fails it. A `<!-- chart: name -->` line in a note draws a chart from built numbers.
+- `forecasts.html` lists every public forecast next to the real number. Its text and
+  tables come from `scripts/forecasts.py`, which reads the forecast files in the source
+  repos (ADR 0016).
 - Published notes get a Notes index (`notes/index.html`), an RSS feed (`feed.xml`) and
   `notes.json` for the profile. All three list published notes only. With none, the
   index says no notes are published yet, the feed has no items and `notes.json` is an
@@ -64,6 +67,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent
 
+from scripts.forecasts import forecasts_page  # noqa: E402
 from scripts.shared.render_readme import (  # noqa: E402
     GITHUB_USER,
     VALUE_NUMBER_RE,  # noqa: E402
@@ -135,6 +139,7 @@ class Page:
 PAGES = (
     Page(output="index.html", content="home.md", partials=("nav", "home", "contact")),
     Page(output="about.html", content="about.md", partials=("nav", "about", "contact")),
+    Page(output="forecasts.html", content="forecasts.md", partials=("nav", "forecasts", "contact")),
 )
 
 
@@ -639,6 +644,7 @@ def build_page(
     site: list[SiteProject],
     flags: dict[str, Flag],
     notes: list[Note] | None = None,
+    forecasts_md: str = "",
 ) -> tuple[str, str]:
     """One page as HTML, and its prose as filled-in Markdown."""
     front, slots = read_content(page.content)
@@ -659,6 +665,9 @@ def build_page(
     if page.project is not None:
         context.update(project_context(page.project))
     md_parts = [f"Page title: {front['title']}.", front["description"], *filled.values()]
+    if "forecasts" in page.partials:
+        context["forecasts"] = markdown_html(forecasts_md)
+        md_parts.append(forecasts_md)
     if "notes" in page.partials:
         list_html, list_md = notes_list(notes or [])
         if list_html:
@@ -1090,7 +1099,11 @@ def build(offline: bool) -> None:
 
     notes = [build_note(path, numbers, flags) for path in sorted(NOTES_DIR.glob("*.md"))]
     all_pages = [*PAGES, *project_pages(site), NOTES_PAGE]
-    pages = [(page, *build_page(page, numbers, site, flags, notes)) for page in all_pages]
+    forecasts_md, forecast_commits, _ = forecasts_page(fetcher)
+    numbers.sources.update(forecast_commits)
+    pages = [
+        (page, *build_page(page, numbers, site, flags, notes, forecasts_md)) for page in all_pages
+    ]
 
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)

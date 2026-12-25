@@ -124,7 +124,7 @@ def test_a_published_note_page_is_an_article(published: Path) -> None:
 def test_every_built_page_has_open_graph_and_twitter_tags(built: Path) -> None:
     pages = sorted(built.rglob("*.html"))
     pages = [p for p in pages if p.name != build_module.VERIFICATION_FILE]
-    assert len(pages) == 6
+    assert len(pages) == 7
     for page in pages:
         text = page.read_text(encoding="utf-8")
         rel = page.relative_to(built).as_posix()
